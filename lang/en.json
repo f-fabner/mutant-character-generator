@@ -94,7 +94,7 @@
     },
     "Settings": {
       "Language": {
-        "Name": "Language option",
+        "Name": "Language options",
         "Hint": "Choose your language here."
       },
       "Debug": {
@@ -104,11 +104,11 @@
       "Check": {
         "Name": "Item check",
         "Hint": "Looks for all the Items the generator uses and lists the ones that are not found, with the closest names.",
-        "Label": "Check the Items"
+        "Label": "Check Items"
       }
     },
     "Languages": {
-      "auto": "Same as Foundry",
+      "auto": "Same as Foundry's",
       "en": "English",
       "pt-BR": "Português (Brasil)"
     },
@@ -308,7 +308,7 @@
       "Title": "Roll the dice"
     },
     "Items": {
-      "Open": "Open the Item",
+      "Open": "Open Item",
       "Unfold": "Shows or hides the text",
       "Counter": "Chosen: {picked} / {total}",
       "Full": "You reached the limit of {total}. Click one of the chosen ones to unselect it.",
@@ -371,7 +371,7 @@
       "Remove": "Remove",
       "Hate": "NPC you hate",
       "Rival": "NPC who is your rival",
-      "Protect": "NPC you want to protect",
+      "Protect": "NPC you want to protect or keep safe",
       "NpcPlaceholder": "Who is it, and why?",
       "AddNew": "New character",
       "AddExisting": "Existing character",
@@ -439,7 +439,7 @@
       "ShowAll": "Show all",
       "OnlyMissing": "Show only the missing ones",
       "Copy": "Copy the list of missing Items",
-      "Copied": "List copied.",
+      "Copied": "Full list copied.",
       "Inactive": "The official module is not active.",
       "Similar": "Similar",
       "Categories": {

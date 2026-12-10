@@ -2,7 +2,7 @@
   "id": "mutant-character-generator",
   "title": "Mutant Character Generator",
   "description": "A character creation module for Mutant: Year Zero, made step by step and easy to follow, to make life easier for players and GMs.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "compatibility": {
     "minimum": "13",
     "verified": "14"

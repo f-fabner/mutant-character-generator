@@ -137,7 +137,7 @@ Only the GM sees the **Check Items** button. It shows which Items are still miss
 ## Settings
 
 - **Item check:** opens the same window as **Check Items**. GM only.
-- **Language option:** show this module in English or Portuguese, or follow Foundry's language. Each player chooses for themselves.
+- **Language options:** show this module in English or Portuguese, or follow Foundry's language. Each player chooses for themselves.
 - **Debug mode:** print extra information to the browser console.
 
 ## For macro authors

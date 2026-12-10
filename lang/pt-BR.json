@@ -94,7 +94,7 @@
     },
     "Settings": {
       "Language": {
-        "Name": "Opção de idioma",
+        "Name": "Opções de idioma",
         "Hint": "Escolha aqui o seu idioma."
       },
       "Debug": {
@@ -104,11 +104,11 @@
       "Check": {
         "Name": "Teste dos Items",
         "Hint": "Procura todos os Items que o gerador usa e lista os que não forem encontrados, com os nomes mais parecidos.",
-        "Label": "Testar os Items"
+        "Label": "Testar Items"
       }
     },
     "Languages": {
-      "auto": "Igual ao Foundry",
+      "auto": "Igual ao do Foundry",
       "en": "English",
       "pt-BR": "Português (Brasil)"
     },
@@ -302,13 +302,13 @@
     "Rolls": {
       "Roll": "Rolar",
       "Optional": "opcional",
-      "Again": "Rolar de novo",
+      "Again": "Rolar novamente",
       "Clear": "Desfazer",
       "Missing": "Role todos os dados que ainda faltam para continuar.",
       "Title": "Role os dados"
     },
     "Items": {
-      "Open": "Abrir o Item",
+      "Open": "Abrir Item",
       "Unfold": "Mostra ou esconde o texto",
       "Counter": "Escolhidos: {picked} / {total}",
       "Full": "Chegou ao limite de {total}. Clique em um dos escolhidos para desmarcar ele.",
@@ -371,11 +371,11 @@
       "Remove": "Remover",
       "Hate": "NPC que você odeia",
       "Rival": "NPC que é seu rival",
-      "Protect": "NPC que você quer proteger",
+      "Protect": "NPC que você quer proteger ou manter seguro",
       "NpcPlaceholder": "Quem é, e por quê?",
       "AddNew": "Personagem novo",
-      "AddExisting": "Personagem existente",
-      "Search": "Procurar por nome ou pasta",
+      "AddExisting": "Personagem já existente",
+      "Search": "Procurar por nome ou pastas",
       "NoneExisting": "Não há outros personagens de jogadores neste mundo."
     },
     "Dream": {
@@ -435,11 +435,11 @@
       "Title": "Teste dos Items",
       "Hint": "O gerador encontra os Items pelo nome. Sem o Item, o jogador vê apenas o nome.",
       "Summary": "Items encontrados: {found} de {total}",
-      "Again": "Testar de novo",
+      "Again": "Testar novamente",
       "ShowAll": "Mostrar todos",
-      "OnlyMissing": "Mostrar só os que faltam",
+      "OnlyMissing": "Mostrar somente os que faltam",
       "Copy": "Copiar a lista dos que faltam",
-      "Copied": "Lista copiada.",
+      "Copied": "Lista completa copiada.",
       "Inactive": "O módulo oficial não está ativo.",
       "Similar": "Parecidos",
       "Categories": {
@@ -451,7 +451,7 @@
         "implant": "Implants",
         "gear": "Equipamento inicial",
         "artifact": "Artifacts aleatórios",
-        "chassis": "Peças do chassis",
+        "chassis": "Peças de chassis",
         "skill": "Skills e programs"
       },
       "GenericHint": "Você não tem esses Items? Crie os que faltam com o nome e o tipo certo. A descrição e o bônus ficam por sua conta.",

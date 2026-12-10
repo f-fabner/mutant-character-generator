@@ -1,6 +1,6 @@
 {
   "name": "mutant-character-generator",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Step-by-step character creation for the Mutant: Year Zero system on Foundry VTT.",
   "type": "module",
