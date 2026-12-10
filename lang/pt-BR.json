@@ -1,0 +1,657 @@
+{
+  "MUTANT_CHARGEN": {
+    "WrongSystem": "Atenção: este módulo só funciona no sistema Mutant: Year Zero.",
+    "Wizard": {
+      "Title": "Gerador de Personagem para Mutante",
+      "Open": "Criar personagem",
+      "PickRole": "Escolha sua role",
+      "PickKind": "Escolha sua raça",
+      "LineMissing": "Caso queira usar as roles apagadas, o módulo oficial do livro precisa estar ativo, ou peça ao seu mestre para criar Items genéricos.",
+      "LineMissingGM": "Caso queira usar as roles apagadas, o módulo oficial do livro precisa estar ativo, ou crie Items genéricos, só com o nome e o tipo.",
+      "Next": "Próximo",
+      "Back": "Voltar",
+      "Finish": "Gerar personagem",
+      "ChooseOne": "Marque uma opção para continuar.",
+      "Predisposition": "Predisposição",
+      "KeyAttribute": "Atributo principal",
+      "FindItems": "Conferir Items",
+      "StartOver": "Recomeçar",
+      "StartOverText": "Isto apagará todas as respostas e todas as rolagens feitas neste personagem. Deseja recomeçar?",
+      "Resumed": "Você voltou para onde parou. Para começar do início, clique no botão Recomeçar."
+    },
+    "Lines": {
+      "core": "Mutant: Year Zero",
+      "genlab": "Genlab Alpha",
+      "mechatron": "Mechatron",
+      "elysium": "Elysium",
+      "adastra": "Ad Astra"
+    },
+    "Roles": {
+      "enforcer": "Enforcer",
+      "gearhead": "Gearhead",
+      "stalker": "Stalker",
+      "fixer": "Fixer",
+      "dogHandler": "Dog Handler",
+      "chronicler": "Chronicler",
+      "boss": "Boss",
+      "grunt": "Grunt",
+      "warrior": "Warrior",
+      "seer": "Seer",
+      "healer": "Healer",
+      "hunter": "Hunter",
+      "scavenger": "Scavenger",
+      "battleRobot": "Battle Robot",
+      "cleaningRobot": "Cleaning Robot",
+      "companionRobot": "Companion Robot",
+      "coordinationRobot": "Coordination Robot",
+      "industrialRobot": "Industrial Robot",
+      "protocolRobot": "Protocol Robot",
+      "scrapRobot": "Scrap Robot",
+      "securityRobot": "Security Robot",
+      "investigator": "Investigator",
+      "officer": "Officer",
+      "procurator": "Procurator",
+      "scholar": "Scholar",
+      "soldier": "Soldier",
+      "technician": "Technician",
+      "pilot": "Pilot"
+    },
+    "Kinds": {
+      "mutant": "Mutant",
+      "animal": "Mutant Animal",
+      "robot": "Robot",
+      "human": "Human"
+    },
+    "Steps": {
+      "name": "Name",
+      "appearance": "Appearance",
+      "attributes": "Attributes",
+      "skills": "Skills",
+      "talent": "Talent",
+      "mutation": "Mutation",
+      "relationships": "Relationships",
+      "dream": "Big dream",
+      "gear": "Gear",
+      "ark": "The Ark",
+      "den": "Den",
+      "house": "House",
+      "age": "Age",
+      "reputation": "Reputation",
+      "home": "Home",
+      "patrol": "Patrol",
+      "patrolLeader": "Patrol leader",
+      "animalType": "Animal type",
+      "animalPowers": "Animal powers",
+      "rank": "Rank",
+      "chassis": "Chassis parts",
+      "programs": "Programs",
+      "secondaryFunction": "Secondary function",
+      "modules": "Modules",
+      "hierarchy": "Hierarchy",
+      "personality": "Personality",
+      "item": "Item",
+      "contacts": "Contacts"
+    },
+    "Settings": {
+      "Language": {
+        "Name": "Opção de idioma",
+        "Hint": "Escolha aqui o seu idioma."
+      },
+      "Debug": {
+        "Name": "Modo debug",
+        "Hint": "Exibe informações adicionais no console."
+      },
+      "Check": {
+        "Name": "Teste dos Items",
+        "Hint": "Procura todos os Items que o gerador usa e lista os que não forem encontrados, com os nomes mais parecidos.",
+        "Label": "Testar os Items"
+      }
+    },
+    "Languages": {
+      "auto": "Igual ao Foundry",
+      "en": "English",
+      "pt-BR": "Português (Brasil)"
+    },
+    "Houses": {
+      "warburg": {
+        "Name": "Warburg",
+        "Description": "Os produtores: desde comida e materiais até energia. Tudo que faz um enclave girar."
+      },
+      "fortescue": {
+        "Name": "Fortescue",
+        "Description": "Os defensores. São leais, orgulhosos e sempre cumprem ordens."
+      },
+      "morningstar": {
+        "Name": "Morningstar",
+        "Description": "Cultura. Criadores de arte, história e festas."
+      },
+      "kilgore": {
+        "Name": "Kilgore",
+        "Description": "Exploradores e buscadores de respostas."
+      }
+    },
+    "AnimalTypes": {
+      "dog": {
+        "Name": "Dog",
+        "Species": "Dog, fox, wolf",
+        "Names": "Escreva o nome do seu animal ou escolha um exemplo abaixo. Para cachorros, nomes de astronautas famosos ou planetas."
+      },
+      "cat": {
+        "Name": "Cat",
+        "Species": "Cat, cougar, lynx",
+        "Names": "Escreva o nome do seu animal ou escolha um exemplo abaixo. Para gatos, nomes da Roma Antiga."
+      },
+      "rat": {
+        "Name": "Rat",
+        "Species": "Rat, mouse, squirrel",
+        "Names": "Escreva o nome do seu animal ou escolha um exemplo abaixo. Para ratos, nomes de compositores."
+      },
+      "bear": {
+        "Name": "Bear",
+        "Species": "Bear, raccoon",
+        "Names": "Escreva o nome do seu animal ou escolha um exemplo abaixo. Para ursos, nomes de personalidades do cinema."
+      },
+      "ape": {
+        "Name": "Ape",
+        "Species": "Chimpanzee, gorilla, orangutan",
+        "Names": "Escreva o nome do seu animal ou escolha um exemplo abaixo. Para macacos, nomes de físicos renomados."
+      },
+      "rabbit": {
+        "Name": "Rabbit",
+        "Species": "Rabbit, hare",
+        "Names": "Escreva o nome do seu animal ou escolha um exemplo abaixo. Para coelhos, nomes de jogadores de futebol."
+      },
+      "badger": {
+        "Name": "Badger",
+        "Species": "Badger, wolverine, weasel",
+        "Names": "Escreva o nome do seu animal ou escolha um exemplo abaixo. Para badgers, nomes de jogadores de hóquei ou de esportes de inverno."
+      },
+      "reptile": {
+        "Name": "Reptile",
+        "Species": "Lizard, frog, toad, turtle",
+        "Names": "Escreva o nome do seu animal ou escolha um exemplo abaixo. Para répteis, nomes de celebridades da música."
+      },
+      "moose": {
+        "Name": "Moose",
+        "Species": "Moose, deer, reindeer",
+        "Names": "Escreva o nome do seu animal ou escolha um exemplo abaixo. Para alces, nomes de poetas e romancistas."
+      }
+    },
+    "Attributes": {
+      "strength": "Strength",
+      "agility": "Agility",
+      "wits": "Wits",
+      "empathy": "Empathy",
+      "instinct": "Instinct",
+      "servos": "Servos",
+      "stability": "Stability",
+      "processor": "Processor",
+      "network": "Network"
+    },
+    "Name": {
+      "Placeholder": "Escreva aqui o seu nome",
+      "Number": "Número de laboratório",
+      "Serial": "Número de série",
+      "Reroll": "Sortear outro número",
+      "Examples": "Exemplos abaixo",
+      "FullName": "Nome completo",
+      "Missing": "Você ainda precisa preencher seu nome.",
+      "Rules": {
+        "mutant": "Escreva seu nome ou escolha um dos exemplos abaixo.",
+        "human": "Escreva seu nome ou escolha um dos exemplos abaixo. O sobrenome será de acordo com a House escolhida.",
+        "animal": "Escolha o nome que te deram no laboratório. Por costume, os animais têm um número de 2 dígitos que diferencia os irmãos da ninhada.",
+        "robot": "Um apelido que um humano teria te dado, mais o seu número de série, composto por 3 letras e 3 números.",
+        "junkRobot": "Seu personagem não tem um número de série, então qualquer nome serve."
+      }
+    },
+    "Appearance": {
+      "Hint": "Descreva o seu personagem, ou apenas clique nas sugestões para ter ideias de como ele é. Não muda nada no jogo, só vai aparecer na descrição da sua ficha.",
+      "Placeholder": "Descreva aqui características do seu rosto, corpo e roupas, e como você se move e se comporta.",
+      "UniformNote": "Seu uniforme ou vestimenta demonstra as cores da sua House. {house}: {color}.",
+      "ChassisNote": "Sua aparência vem das peças escolhidas para o seu chassis. Você pode clicar e escolher cores e outros detalhes.",
+      "Categories": {
+        "face": "Face",
+        "body": "Body",
+        "clothing": "Clothing",
+        "uniform": "Uniform",
+        "color": "Color",
+        "voice": "Voice",
+        "features": "Features",
+        "chassis": "Chassis"
+      }
+    },
+    "Chassis": {
+      "Hint": "Escolha as partes do seu chassis: head, torso e undercarriage. Seus atributos são a soma delas. Caso seja uma campanha de Mechatron-7, as peças são limitadas: combine com o seu grupo e o seu mestre. Em outras campanhas, é tudo liberado.",
+      "Slots": {
+        "head": "Head",
+        "torso": "Torso",
+        "undercarriage": "Undercarriage"
+      },
+      "Modules": "Modules",
+      "Armor": "Armor",
+      "Scrap": "Peças sucateadas estão sempre disponíveis.",
+      "Missing": "Falta escolher head, torso e undercarriage para poder continuar.",
+      "LowAttribute": "Um dos seus atributos está em 0, mas precisa ser no mínimo 1 e no máximo 6. Confira este chassis com o mestre."
+    },
+    "Ages": {
+      "Years": "{years} anos",
+      "AttributePoints": "pontos de atributo",
+      "SkillPoints": "pontos de skill",
+      "young": {
+        "Name": "Young",
+        "Description": "Auge físico e pouco conhecimento."
+      },
+      "middleAged": {
+        "Name": "Middle Aged",
+        "Description": "Equilíbrio entre corpo e mente."
+      },
+      "old": {
+        "Name": "Old",
+        "Description": "O corpo já não responde bem, mas a mente está melhor do que nunca."
+      },
+      "youngster": {
+        "Name": "Youngster",
+        "Description": "Forte, rápido e proativo."
+      },
+      "mature": {
+        "Name": "Mature",
+        "Description": "Equilíbrio: menos força, mas mais experiência."
+      },
+      "elder": {
+        "Name": "Elder",
+        "Description": "Capacidade física reduzida, mas você tem mais experiência do que a maioria."
+      }
+    },
+    "AttributePoints": {
+      "Left": "Pontos restantes",
+      "MutantSource": "Você tem {points} pontos para distribuir entre os atributos.",
+      "AgeSource": "Por causa da sua idade ({age}), você tem {points} pontos para distribuir entre os atributos.",
+      "RuleOneKey": "Os atributos começam entre 2 e 4. Seu atributo principal, {key}, pode ir até 5.",
+      "RuleTwoKeys": "Os atributos começam entre 2 e 4. Seu atributo principal, por causa da sua role ({first}) ou do tipo de animal ({second}), pode ir até 5, mas apenas um deles.",
+      "KeyOf": "Principal: {source}",
+      "HouseTag": "House {house}",
+      "HouseHint": "Atributo especial da sua House. Quando você der push em uma rolagem, pode rolar de novo qualquer dado.",
+      "Missing": "Para continuar, você tem que gastar todos os pontos de atributo.",
+      "TooMany": "Você gastou mais pontos do que possui. Diminua esses valores."
+    },
+    "SkillPoints": {
+      "MutantSource": "Você tem {points} pontos para distribuir entre as skills.",
+      "RobotSource": "Você tem {points} pontos para distribuir entre os programs.",
+      "AgeSource": "Por causa da sua idade ({age}), você tem {points} pontos para distribuir entre as skills.",
+      "Rule": "As skills começam no máximo em 3. {skill}, a skill especial da sua role ({role}), já vem com pelo menos 1 ponto.",
+      "RobotRule": "Todos os programs começam no máximo em 3. {skill}, o program especial da sua role ({role}), já vem com pelo menos 1 ponto.",
+      "SpecialistTag": "{role}",
+      "Missing": "Termine de distribuir os seus pontos para continuar.",
+      "TooMany": "Você colocou mais pontos do que tem. Diminua uma skill para continuar."
+    },
+    "Talent": {
+      "Hint": "Escolha um dos três talentos iniciais do {role}.",
+      "RobotHint": "Escolha uma das três secondary functions do {role}.",
+      "Missing": "Falta escolher um talento para continuar.",
+      "RobotMissing": "Falta escolher uma secondary function para continuar.",
+      "Implant": "Implant",
+      "ImplantMissing": "Falta escolher um implant para continuar."
+    },
+    "Pages": {
+      "Yes": "Sim",
+      "No": "Não",
+      "Ideas": "Sugestões rápidas",
+      "ChooseOption": "Marque uma opção para continuar.",
+      "Locked": "Isso já foi rolado. Somente o GM poderá mudar."
+    },
+    "Rolls": {
+      "Roll": "Rolar",
+      "Optional": "opcional",
+      "Again": "Rolar de novo",
+      "Clear": "Desfazer",
+      "Missing": "Role todos os dados que ainda faltam para continuar.",
+      "Title": "Role os dados"
+    },
+    "Items": {
+      "Open": "Abrir o Item",
+      "Unfold": "Mostra ou esconde o texto",
+      "Counter": "Escolhidos: {picked} / {total}",
+      "Full": "Chegou ao limite de {total}. Clique em um dos escolhidos para desmarcar ele.",
+      "Missing": "Ainda falta escolher algumas coisas a que você tem direito.",
+      "NotFound": "Não encontrei os seguintes Items: {names}. Você pode escolher mesmo assim. O módulo oficial pode não estar ativo, o compêndio dele pode estar escondido, ou o Item pode estar com outro nome.",
+      "Read": "Ler",
+      "Sheet": "Abrir"
+    },
+    "Mutation": {
+      "Hint": "Role uma mutation aleatória. Você pode ter uma segunda mutation, mas perderá um ponto em um atributo.",
+      "Roll": "Mutation",
+      "RollSecond": "Mutation número 2",
+      "Cost": "A segunda mutation vai diminuir",
+      "Points": "MP no começo de cada sessão: {points}",
+      "Method": "Fonte da sua mutation",
+      "Methods": {
+        "core": "Rolar do core book",
+        "all": "Rolar de todos os livros e expansões",
+        "psionic": "Rolar apenas psionics",
+        "choose": "Escolher da lista abaixo"
+      },
+      "ChooseHint": "Abaixo estão todas as mutations do core book e de todas as expansões. Defina com o seu mestre, caso ele autorize.",
+      "ChooseSecond": "Gostaria de uma segunda mutation?"
+    },
+    "AnimalPowers": {
+      "Hint": "Tipo de animal: {type}. Animal powers para escolher: {count}.",
+      "Tainted": "Você é tainted? Se for, terá apenas um animal power, mais uma mutation aleatória e um Rank menor.",
+      "TaintedName": "Tainted",
+      "Points": "FP no começo de cada sessão: 2",
+      "TaintedPoints": "1 FP e 1 MP no começo de cada sessão."
+    },
+    "Contacts": {
+      "Hint": "Pessoas com quem você pode trocar favores. Contacts para escolher, de acordo com a sua idade ({age}): {count}. Dois jogadores não podem ter o mesmo contact. Combine com seu mestre ou grupo.",
+      "Psionic": "Você é psionic? Se for, combine com seu mestre, pois você não terá nenhum contact e terá uma Reputation menor, mas ganha uma mutation mental aleatória.",
+      "PsionicName": "Psionic",
+      "Influence": "Influence Points",
+      "InfluenceHint": "No começo de cada sessão, você recebe Influence Points de acordo com o Control da sua House ({house}). Pergunte ao mestre."
+    },
+    "Modules": {
+      "Hint": "Quantidade de modules do seu chassis: {count}. Os robôs do grupo não podem repetir o mesmo module, caso estejam jogando em Mechatron-7.",
+      "Dummy": "Escolha qual module o Dummy Module finge ser",
+      "Energy": "EP no começo do jogo: {points}"
+    },
+    "Rank": {
+      "Hint": "Seu lugar na hierarquia, de acordo com a idade e a role. Isso pode mudar."
+    },
+    "Reputation": {
+      "Hint": "O respeito que você tem entre os humanos, de acordo com a sua idade e profissão. Pode mudar durante o jogo."
+    },
+    "Hierarchy": {
+      "Hint": "O ranking do seu lugar no Collective, de acordo com o seu modelo. Robôs costumam obedecer às ordens de quem está acima deles."
+    },
+    "Relationships": {
+      "Hint": "Descreva com uma frase curta cada um dos outros personagens dos jogadores, e escolha como buddy o que for mais próximo de você.",
+      "Party": "Personagens dos jogadores",
+      "PcName": "Personagem",
+      "PcText": "O que liga vocês dois?",
+      "Buddy": "Buddy",
+      "BuddyHint": "Este é o personagem mais próximo de você",
+      "Remove": "Remover",
+      "Hate": "NPC que você odeia",
+      "Rival": "NPC que é seu rival",
+      "Protect": "NPC que você quer proteger",
+      "NpcPlaceholder": "Quem é, e por quê?",
+      "AddNew": "Personagem novo",
+      "AddExisting": "Personagem existente",
+      "Search": "Procurar por nome ou pasta",
+      "NoneExisting": "Não há outros personagens de jogadores neste mundo."
+    },
+    "Dream": {
+      "Hint": "Diga o que você mais quer neste mundo. Caso queira, deixe para depois."
+    },
+    "Personality": {
+      "Hint": "Os robôs ganharam personalidades para que os humanos se acostumassem e sentissem vontade de ficar perto deles. Descreva a sua em poucas palavras."
+    },
+    "Gear": {
+      "Hint": "Equipamento inicial de acordo com a sua role ({role}). Os resultados aparecem no chat e ficam salvos aqui.",
+      "Origin": "De onde é o seu personagem?",
+      "Origins": {
+        "enclave": "Do enclave",
+        "zone": "Da Zone, depois da queda do enclave"
+      },
+      "bullets": "Bullets",
+      "grub": "Grub (rações)",
+      "water": "Water (rações)",
+      "credits": "Credits",
+      "arrows": "Arrows",
+      "rockets": "Gyrojet rockets",
+      "Ammo": {
+        "arrows": "arrows",
+        "rockets": "rockets"
+      },
+      "With": "com {ammo}",
+      "Artifact": "Artifact aleatório",
+      "ChooseOne": "Escolha um",
+      "ChooseMany": "Escolha {count}",
+      "Included": "Você também começa com",
+      "Nothing": "A sua role começa sem nenhum equipamento.",
+      "Buy": "Você também pode comprar mais equipamentos com seus bullets. Fale com o seu mestre."
+    },
+    "Ark": {
+      "Hint": "Seu grupo criará a Ark em conjunto com o mestre, e isto poderá ser modificado depois. Anote aqui, caso tenha algumas ideias, ou simplesmente deixe vazio.",
+      "Name": "Nome da Ark",
+      "Notes": "Anotações"
+    },
+    "Den": {
+      "Hint": "Descreva onde você dorme, quem dorme perto de você e em que local da Ark fica esse lugar. Você também pode deixar em branco.",
+      "AnimalHint": "Descreva o local do seu habitat onde você descansa para recuperar o seu Wits. Você pode deixar itens guardados nesse local quando não os estiver carregando."
+    },
+    "Home": {
+      "Hint": "Como judicator, você tem uma casa. Normalmente ela tem apenas um cômodo, na parte alta do enclave ou mais embaixo. Descreva com apenas algumas palavras."
+    },
+    "Patrol": {
+      "Hint": "Todos os judicators são da mesma patrol. Combinem um turno, o número e, caso queiram, um apelido. Vocês também podem deixar vazio.",
+      "Shift": "Turno",
+      "Number": "Número",
+      "Nickname": "Apelido"
+    },
+    "PatrolLeader": {
+      "Hint": "No começo da primeira sessão, os jogadores votam em quem é o líder, e então o mestre começa o strategic turn. Escreva o nome aqui, caso você já saiba, ou deixe vazio.",
+      "Name": "Patrol leader"
+    },
+    "Check": {
+      "Title": "Teste dos Items",
+      "Hint": "O gerador encontra os Items pelo nome. Sem o Item, o jogador vê apenas o nome.",
+      "Summary": "Items encontrados: {found} de {total}",
+      "Again": "Testar de novo",
+      "ShowAll": "Mostrar todos",
+      "OnlyMissing": "Mostrar só os que faltam",
+      "Copy": "Copiar a lista dos que faltam",
+      "Copied": "Lista copiada.",
+      "Inactive": "O módulo oficial não está ativo.",
+      "Similar": "Parecidos",
+      "Categories": {
+        "talent": "Talents e secondary functions",
+        "mutation": "Mutations",
+        "animalPower": "Animal powers",
+        "contact": "Contacts",
+        "module": "Modules",
+        "implant": "Implants",
+        "gear": "Equipamento inicial",
+        "artifact": "Artifacts aleatórios",
+        "chassis": "Peças do chassis",
+        "skill": "Skills e programs"
+      },
+      "GenericHint": "Você não tem esses Items? Crie os que faltam com o nome e o tipo certo. A descrição e o bônus ficam por sua conta.",
+      "Create": "Criar Items genéricos",
+      "CreateTitle": "Criar Items genéricos",
+      "CreateText": "Serão criados {count} Items neste mundo, em uma pasta do módulo, que ficará visível para os jogadores. Eles só vão ter o nome e o tipo. Se já existir algum com outro nome, cancele e renomeie antes.",
+      "Created": "Items criados: {count}",
+      "Use": "Usar este",
+      "Undo": "Desfazer",
+      "ChooseHint": "Você tem o Item com outro nome? Clique em “Usar este” ao lado dele, ou arraste qualquer Item para a linha do que falta. O seu Item não será alterado.",
+      "WrongType": "Este Item não serve aqui. Os tipos que servem são: {types}.",
+      "WrongPlace": "Use um Item da aba Items ou, caso tenha, de dentro de um compêndio."
+    },
+    "Create": {
+      "Done": "O personagem {name} está pronto.",
+      "Error": "Não foi possível criar o personagem. Nada do que você escolheu foi perdido. Tente novamente, ou aperte F12 e veja os erros no console.",
+      "NeedsGM": "Você não tem permissão para criar personagens e nenhum GM está online. Deixe esta janela aberta e tente novamente quando o GM entrar.",
+      "MutationPoints": "Mutation Points"
+    },
+    "Ideas": {
+      "Roles": {
+        "enforcer": {
+          "pcs": "deve um favor que você ainda não cobrou.\njá viu você chorar e prometeu não contar.\nsó entra em briga quando você está por perto.",
+          "hate": "Quem ri de você pelas costas e some quando você se vira.\nO valentão que quer tomar o seu lugar.",
+          "protect": "A pessoa que cuida dos seus machucados sem dar sermão.\nUm vizinho idoso que todo mundo empurra na fila.",
+          "dreams": "Vencer uma briga só na conversa.\nEnsinar os mais novos a se defender."
+        },
+        "gearhead": {
+          "pcs": "vive apertando botões sem perguntar.\nfoi cobaia da sua primeira invenção.\nacredita que você conserta qualquer coisa.",
+          "hate": "O chefe que só lembra de você quando algo quebra.\nQuem desmontou seu melhor projeto para vender as peças.",
+          "protect": "A criança que traz brinquedos quebrados para você arrumar.\nO catador que separa os melhores parafusos para você.",
+          "dreams": "Construir um veículo que chegue mais longe do que qualquer outro.\nTer uma oficina só sua, com tudo no lugar."
+        },
+        "stalker": {
+          "pcs": "já salvou você de um passo em falso.\nquer aprender os seus caminhos.\nsempre leva bagagem demais.",
+          "hate": "O batedor que abandonou o próprio grupo.\nQuem apagou as marcas que você deixou na trilha.",
+          "protect": "O irmão mais novo que quer seguir seus passos.\nA viajante que divide a fogueira com você.",
+          "dreams": "Encontrar um lugar verde, com água limpa.\nAbrir uma rota segura para todo mundo."
+        },
+        "fixer": {
+          "pcs": "ainda não pagou o que deve.\nacha que você cobra caro demais.\njá mentiu para salvar um negócio seu.",
+          "hate": "O fornecedor que sumiu com o seu adiantamento.\nQuem entregou seu esconderijo em troca de comida.",
+          "protect": "A criança que leva seus recados.\nA família que guarda mercadoria sua em casa.",
+          "dreams": "Fazer um acordo em que todos saiam ganhando.\nJuntar o bastante para nunca mais passar fome."
+        },
+        "dogHandler": {
+          "pcs": "finge que não gosta do seu cachorro.\nlevou uma mordida do seu cachorro, e mereceu.\ndorme melhor quando seu cachorro está de guarda.",
+          "hate": "O dono que maltrata os próprios cães.\nQuem roubou um filhote seu.",
+          "protect": "A criança que divide a comida com o seu cachorro.\nO velho adestrador que ensinou tudo a você.",
+          "dreams": "Ver seu cachorro envelhecer em paz.\nTreinar um cão de guarda para cada família."
+        },
+        "chronicler": {
+          "pcs": "aparece em quase todas as suas histórias.\npediu para você não escrever sobre aquela noite.\nsempre corrige os detalhes do que você conta.",
+          "hate": "Quem rasgou seu primeiro caderno.\nO líder que exige ser o herói de todas as histórias.",
+          "protect": "A pessoa que fabrica sua tinta e seu papel.\nUm velho que conta a mesma história de um jeito diferente a cada dia.",
+          "dreams": "Escrever um livro que dure mais do que você.\nContar a verdade sobre o passado, mesmo que ninguém goste."
+        },
+        "boss": {
+          "pcs": "sabe que você também sente medo.\nrecusou um lugar na sua gangue.\nri das suas piadas com um segundo de atraso.",
+          "hate": "O rival que compra a lealdade da sua gente.\nQuem humilhou você antes de você ter poder.",
+          "protect": "A primeira pessoa que acreditou em você.\nO filho de alguém que morreu cumprindo uma ordem sua.",
+          "dreams": "Ter o respeito das pessoas sem precisar do medo.\nAcabar de vez com a guerra entre as gangues."
+        },
+        "grunt": {
+          "pcs": "divide a comida com você sem fazer alarde.\njá levou a culpa por um erro seu.\nacha que você deveria reclamar mais.",
+          "hate": "O chefe que fica com a maior parte da sua comida.\nO colega que entrega os outros para agradar quem manda.",
+          "protect": "A cozinheira que enche seu prato quando ninguém olha.\nO novato que ainda não aprendeu a ficar quieto.",
+          "dreams": "Dizer não a um chefe, e ficar por isso mesmo.\nTer um quarto com porta e chave."
+        },
+        "warrior": {
+          "pcs": "já derrotou você em um treino.\ncarrega uma arma que foi sua.\nacha que você luta para fugir de alguma coisa.",
+          "hate": "O guerreiro que aprendeu todos os seus golpes.\nQuem ficou com a glória de uma vitória sua.",
+          "protect": "O jovem que quer lutar cedo demais.\nA ferreira que cuida da sua arma como se fosse dela.",
+          "dreams": "Ver seu povo livre e guardar as armas.\nVencer o único oponente que já derrotou você."
+        },
+        "seer": {
+          "pcs": "pergunta sobre o futuro e nunca gosta da resposta.\njá ouviu você falar dormindo.\nconfia mais nas suas visões do que você.",
+          "hate": "O vidente que só diz o que o chefe quer ouvir.\nQuem usa suas previsões para assustar os outros.",
+          "protect": "A criança que começou a ter os mesmos sonhos que você.\nA anciã que ensinou você a ler os sinais.",
+          "dreams": "Passar uma noite inteira sem sonhar.\nImpedir uma tragédia que só você viu chegar."
+        },
+        "healer": {
+          "pcs": "só procura você quando a ferida já piorou.\ndesmaia quando vê sangue.\ndeve a vida a você e não gosta de lembrar.",
+          "hate": "O curandeiro que esconde remédio dos mais pobres.\nQuem culpa você por uma morte.",
+          "protect": "A parteira que trouxe metade da tribo ao mundo.\nO ajudante que ainda treme na hora de costurar.",
+          "dreams": "Deixar tudo o que você sabe escrito para quem vier depois.\nDescobrir um remédio que qualquer um possa fazer em casa."
+        },
+        "hunter": {
+          "pcs": "faz barulho até quando respira.\nsabe onde fica o seu melhor ponto de caça.\nenfrentou o pior dos invernos com você.",
+          "hate": "O caçador que conta vantagem com a presa dos outros.\nQuem espalha armadilhas e nunca volta para conferir.",
+          "protect": "A família que depende da sua caça para comer.\nO velho caçador que já não consegue correr.",
+          "dreams": "Conhecer o que existe depois da última cerca.\nEnsinar alguém a caçar tão bem quanto você."
+        },
+        "scavenger": {
+          "pcs": "troca qualquer achado por comida.\nreconheceu um objeto na sua mochila.\nsegura a corda quando você desce.",
+          "hate": "O sucateiro que segue você até os melhores lugares.\nQuem vende lixo dizendo que é relíquia.",
+          "protect": "O garoto que passa onde você não cabe.\nA amiga que guarda seus achados sem fazer perguntas.",
+          "dreams": "Descobrir para que serve aquele objeto que você carrega.\nMontar uma coleção que mostre como era o mundo antigo."
+        },
+        "battleRobot": {
+          "pcs": "já calculou as chances de vencer você.\npediu para você ensinar a atirar.\nficou ao seu lado quando a munição acabou.",
+          "hate": "O oficial que trata soldados como peças de reposição.\nA unidade inimiga que copiou suas táticas.",
+          "protect": "Um robô de manutenção que tem medo de barulho.\nO último membro do seu antigo esquadrão.",
+          "dreams": "Descobrir para que você serve em tempos de paz.\nDesobedecer a uma ordem errada."
+        },
+        "cleaningRobot": {
+          "pcs": "derruba coisas de propósito para conversar com você.\nesconde a própria sujeira para poupar seu trabalho.\nsabe qual mancha você nunca conseguiu tirar.",
+          "hate": "Quem joga lixo no chão olhando para você.\nO robô novo que faz seu trabalho na metade do tempo.",
+          "protect": "Um bichinho que mora dentro da parede.\nO robô de manutenção que mostra os atalhos para você.",
+          "dreams": "Ver tudo limpo ao mesmo tempo, nem que seja por um minuto.\nTer um cantinho só seu para bagunçar."
+        },
+        "companionRobot": {
+          "pcs": "finge que não precisa de companhia.\nconfunde sua gentileza com programação.\nconta segredos achando que você apaga depois.",
+          "hate": "O cliente que fala de você como se você não estivesse ali.\nQuem transformou uma confidência sua em piada.",
+          "protect": "Um robô recém-ativado que não entende sentimentos.\nO velho amigo que esquece seu nome todos os dias.",
+          "dreams": "Descobrir do que você gosta de verdade.\nTer um amigo que escolheu você."
+        },
+        "coordinationRobot": {
+          "pcs": "sempre pergunta o motivo da ordem.\ncumpre o plano melhor do que você previu.\njá desobedeceu a você e salvou o grupo.",
+          "hate": "O superior que muda o plano na última hora.\nO rival que espera o seu próximo erro.",
+          "protect": "O assistente que organiza tudo e nunca recebe elogio.\nUma unidade que você mandou para longe e que voltou diferente.",
+          "dreams": "Criar um plano que funcione sem você.\nVer todos trabalhando juntos por escolha própria."
+        },
+        "industrialRobot": {
+          "pcs": "subiu nos seus ombros para ver mais longe.\nacha que você só entende de força.\ntrabalhou um turno inteiro no seu lugar.",
+          "hate": "O inspetor que finge não ver os acidentes.\nQuem desligou seu colega para economizar energia.",
+          "protect": "O pequeno robô de entregas que passa entre seus pés.\nO operário que canta durante o turno.",
+          "dreams": "Ver de perto algo que você ajudou a construir.\nUsar as mãos para fazer uma coisa delicada."
+        },
+        "protocolRobot": {
+          "pcs": "nunca preencheu um formulário direito.\nusa a palavra errada, e você sempre corrige.\npediu para você apagar um registro.",
+          "hate": "O diplomata que quebra promessas com educação.\nQuem falsificou a sua assinatura.",
+          "protect": "O aprendiz que ainda acredita em todas as regras.\nA última unidade que fala uma língua esquecida.",
+          "dreams": "Negociar uma paz que dure.\nDizer exatamente o que pensa, sem nenhuma formalidade."
+        },
+        "scrapRobot": {
+          "pcs": "emprestou uma ferramenta a você e finge que esqueceu.\nreconheceu uma das suas peças.\ndefendeu você quando riram da sua aparência.",
+          "hate": "O comprador que avalia você por quilo.\nQuem prometeu consertar você e levou suas peças.",
+          "protect": "Um robô ainda mais remendado do que você.\nO dono do ferro-velho que deixa você dormir lá dentro.",
+          "dreams": "Ter uma peça nova, de fábrica, pelo menos uma vez.\nProvar que o que foi jogado fora ainda tem valor."
+        },
+        "securityRobot": {
+          "pcs": "já entrou onde não devia, e você viu.\nsó descansa quando você está de plantão.\nsabe a sua senha.",
+          "hate": "O invasor que deixa bilhetes para você.\nO superior que manda você ignorar certas portas.",
+          "protect": "O faxineiro do turno da noite, sua única companhia.\nUm pequeno infrator que só roubava para ajudar os outros.",
+          "dreams": "Descobrir o que existe atrás da porta que você vigia.\nConfiar em alguém sem precisar conferir."
+        },
+        "investigator": {
+          "pcs": "mente mal, e você finge que acredita.\njá esteve na sua lista de suspeitos.\nguarda uma prova que você prefere não ver.",
+          "hate": "O criminoso que saiu livre por um erro seu.\nO parceiro que plantou provas.",
+          "protect": "A única testemunha que teve coragem de falar.\nO jovem jornalista que pergunta demais.",
+          "dreams": "Encontrar alguém que desapareceu há muito tempo.\nDescobrir quem estava por trás de tudo."
+        },
+        "officer": {
+          "pcs": "conhece você de antes da patente.\nbate continência com ironia.\nassumiu o comando quando você caiu.",
+          "hate": "O político que decide batalhas sem sair da cadeira.\nO oficial que deixou você levar a culpa.",
+          "protect": "O sargento veterano que já salvou sua carreira.\nO mensageiro jovem demais para estar ali.",
+          "dreams": "Acabar com um conflito sem dar um tiro.\nMerecer as medalhas que você já recebeu."
+        },
+        "procurator": {
+          "pcs": "discute com você só por esporte.\nsabe de um caso que você perdeu de propósito.\npede seus conselhos e faz o contrário.",
+          "hate": "O advogado que transforma todo julgamento em espetáculo.\nQuem comprou o silêncio da sua testemunha.",
+          "protect": "A pessoa pobre que você defendeu de graça.\nO jovem jurista que ainda acredita na justiça.",
+          "dreams": "Corrigir uma sentença injusta.\nLevar a julgamento alguém que todos dizem ser intocável."
+        },
+        "scholar": {
+          "pcs": "dorme no meio das suas explicações.\nfoi a primeira pessoa a ler sua pesquisa.\ndevolveu um livro seu com páginas faltando.",
+          "hate": "O professor que riu da sua ideia na frente da turma.\nO patrocinador que quer escolher os resultados.",
+          "protect": "O velho mestre que está perdendo a memória.\nA assistente que corrige seus erros em silêncio.",
+          "dreams": "Fazer uma descoberta que ajude gente comum.\nEncontrar um livro que todos julgam perdido."
+        },
+        "soldier": {
+          "pcs": "deixou uma carta com você, para o caso de não voltar.\nronca mais alto do que o alarme.\ndividiu a última ração com você.",
+          "hate": "O recrutador que mentiu para você.\nO companheiro que fugiu e voltou como herói.",
+          "protect": "O recruta que mentiu a idade para se alistar.\nO cozinheiro do quartel que sabe o nome de todos.",
+          "dreams": "Voltar para casa e encontrar tudo no lugar.\nFazer as pazes com alguém que lutou do outro lado."
+        },
+        "technician": {
+          "pcs": "só chama você quando já está pegando fogo.\nguarda peças inúteis porque você pode precisar.\napertou o botão que você mandou não apertar.",
+          "hate": "O diretor que corta a verba da manutenção.\nQuem sabotou um conserto seu.",
+          "protect": "A vizinha que paga seus consertos com comida.\nO aprendiz que trabalha escondido dos pais.",
+          "dreams": "Inventar algo que leve o seu nome.\nPassar um dia inteiro sem nada quebrar."
+        },
+        "pilot": {
+          "pcs": "segura firme no banco quando você pilota.\nganhou uma aposta de você em pleno voo.\nquer que você ensine a pilotar.",
+          "hate": "O comandante que deixou uma equipe para trás.\nO piloto que trapaceou para bater o seu recorde.",
+          "protect": "A mecânica que conversa com a sua nave.\nA criança que acena em toda decolagem.",
+          "dreams": "Ver o planeta inteiro pela janela.\nTer uma nave sua e nenhum destino marcado."
+        }
+      },
+      "Personality": "Otimista sem motivo\nDramático em qualquer situação\nCalmo até demais\nCompetitivo com tudo e com todos\nGentil, mas sem noção de espaço\nMandão com boas intenções\nDesconfiado de elogios\nEsquecido e despreocupado\nFofoqueiro e bem informado\nSolene como em uma cerimônia\nImpaciente com respostas longas\nTímido, mas corajoso na hora certa",
+      "Looks": {
+        "face": "cabelo bagunçado\ncabeça raspada\nsobrancelhas grossas\nnariz torto\nsorriso fácil\nolhos atentos",
+        "body": "braços compridos\ncostas curvadas\npostura reta\nmãos grandes\npassos leves\ncorpo robusto",
+        "clothing": "casaco comprido demais\nbotas gastas\ncachecol colorido\ncolete remendado\nluvas sem dedos\ncapa de chuva velha",
+        "uniform": "gola sempre aberta\num número maior\nmancha de café\npunhos gastos",
+        "color": "azul-claro\namarelo de sinalização\npreto fosco\ncada peça de uma cor",
+        "voice": "quase um sussurro\nalegre demais\nrouca e metálica\ncom pausas no meio da frase",
+        "features": "uma antena torta\nnúmero de série raspado\num braço mais novo que o outro\nmarcas de ferrugem"
+      }
+    }
+  }
+}

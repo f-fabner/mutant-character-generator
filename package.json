@@ -1,0 +1,11 @@
+{
+  "name": "mutant-character-generator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Step-by-step character creation for the Mutant: Year Zero system on Foundry VTT.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build:cover": "node tools/build-cover.mjs"
+  }
+}

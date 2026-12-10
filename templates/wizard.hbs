@@ -1,0 +1,336 @@
+<section class="mutant-chargen">
+  {{#if isRole}}
+    <header class="mutant-chargen-heading">
+      <h2>{{localize "MUTANT_CHARGEN.Wizard.PickRole"}}</h2>
+      {{#if canStartOver}}<button type="button" class="mutant-chargen-button" data-action="startOver" style="{{@root.icons.startOver}}"><span class="mutant-chargen-icon"></span><span class="label">{{localize "MUTANT_CHARGEN.Wizard.StartOver"}}</span></button>{{/if}}
+      {{#if isGM}}<button type="button" class="mutant-chargen-button" data-action="findItems" style="{{@root.icons.findItems}}" data-tooltip="{{localize "MUTANT_CHARGEN.Settings.Check.Hint"}}"><span class="mutant-chargen-icon"></span><span class="label">{{localize "MUTANT_CHARGEN.Wizard.FindItems"}}</span></button>{{/if}}
+    </header>
+    {{#each lines}}
+      {{#if notice}}
+        <div class="mutant-chargen-generic">
+          {{#if @root.isGM}}
+            <p>{{localize "MUTANT_CHARGEN.Wizard.LineMissingGM"}}</p>
+            <button type="button" class="mutant-chargen-button" data-action="createItems" style="{{@root.icons.create}}"><span class="mutant-chargen-icon"></span><span class="label">{{localize "MUTANT_CHARGEN.Check.Create"}}</span></button>
+          {{else}}
+            <p>{{localize "MUTANT_CHARGEN.Wizard.LineMissing"}}</p>
+          {{/if}}
+        </div>
+      {{/if}}
+      <fieldset class="mutant-chargen-line{{#unless available}} unavailable{{/unless}}">
+        <legend><span class="mutant-chargen-icon" style="{{icon}}"></span> {{label}}</legend>
+        <div class="mutant-chargen-roles">
+          {{#each roles}}
+            <button type="button" class="mutant-chargen-card" data-action="pickRole" data-role="{{id}}" {{#unless ../available}}disabled{{/unless}}>
+              <span class="mutant-chargen-icon" style="{{icon}}"></span>
+              <span>{{label}}</span>
+            </button>
+          {{/each}}
+        </div>
+      </fieldset>
+    {{/each}}
+
+  {{else if isKind}}
+    <header class="mutant-chargen-progress">
+      <span>{{roleLabel}}</span>
+      {{#if canStartOver}}<button type="button" class="mutant-chargen-button" data-action="startOver" style="{{@root.icons.startOver}}"><span class="mutant-chargen-icon"></span><span class="label">{{localize "MUTANT_CHARGEN.Wizard.StartOver"}}</span></button>{{/if}}
+    </header>
+    <h2>{{localize "MUTANT_CHARGEN.Wizard.PickKind"}}</h2>
+    <div class="mutant-chargen-kinds">
+      {{#each kinds}}
+        <button type="button" class="mutant-chargen-card" data-action="pickKind" data-kind="{{id}}">
+          <span class="mutant-chargen-icon" style="{{icon}}"></span>
+          <span>{{label}}</span>
+        </button>
+      {{/each}}
+    </div>
+    <footer class="mutant-chargen-nav">
+      <button type="button" class="mutant-chargen-button large" data-action="back" style="{{@root.icons.back}}"><span class="mutant-chargen-icon left"></span><span class="label">{{localize "MUTANT_CHARGEN.Wizard.Back"}}</span></button>
+    </footer>
+
+  {{else}}
+    <header class="mutant-chargen-progress">
+      <span>{{roleLabel}} · {{kindLabel}}</span>
+      {{#if canStartOver}}<button type="button" class="mutant-chargen-button" data-action="startOver" style="{{@root.icons.startOver}}"><span class="mutant-chargen-icon"></span><span class="label">{{localize "MUTANT_CHARGEN.Wizard.StartOver"}}</span></button>{{/if}}
+      <span>{{stepNumber}} / {{stepCount}}</span>
+    </header>
+    <h2>{{step.label}}</h2>
+
+    {{#if isChoice}}
+      <div class="mutant-chargen-options">
+        {{#each options}}
+          <button type="button" class="mutant-chargen-option{{#if selected}} selected{{/if}}" data-action="choose" data-value="{{id}}" {{#if color}}style="--option-color: {{color}}"{{/if}}>
+            <span class="mutant-chargen-icon" style="{{icon}}"></span>
+            <span class="title">{{label}}</span>
+            {{#if detail}}<span class="detail">{{detail}}</span>{{/if}}
+            {{#if points}}
+              <span class="points">
+                {{#each points}}<span><strong>{{value}}</strong> {{label}}</span>{{/each}}
+              </span>
+            {{/if}}
+            <span class="description">{{description}}</span>
+          </button>
+        {{/each}}
+      </div>
+    {{/if}}
+
+    {{#if isName}}
+      <p class="mutant-chargen-rule">{{name.rule}}</p>
+      {{#if name.typeRule}}<p class="mutant-chargen-rule"><strong>{{name.typeRule}}</strong></p>{{/if}}
+
+      <div class="mutant-chargen-name">
+        <input type="text" autocomplete="off" data-field="first" value="{{name.first}}" placeholder="{{localize "MUTANT_CHARGEN.Name.Placeholder"}}" autofocus>
+        {{#if name.surname}}<span class="fixed">{{name.surname}}</span>{{/if}}
+        {{#if name.showNumber}}
+          <input type="text" autocomplete="off" class="short" data-field="number" value="{{name.number}}" maxlength="2" aria-label="{{localize "MUTANT_CHARGEN.Name.Number"}}">
+          <button type="button" class="mutant-chargen-button" data-action="reroll" style="{{@root.icons.roll}}" data-field="number" data-tooltip="{{localize "MUTANT_CHARGEN.Name.Reroll"}}"><span class="mutant-chargen-icon"></span><span class="label">{{localize "MUTANT_CHARGEN.Rolls.Roll"}}</span></button>
+        {{/if}}
+        {{#if name.showSerial}}
+          <input type="text" autocomplete="off" class="serial" data-field="serial" value="{{name.serial}}" maxlength="7" aria-label="{{localize "MUTANT_CHARGEN.Name.Serial"}}">
+          <button type="button" class="mutant-chargen-button" data-action="reroll" style="{{@root.icons.roll}}" data-field="serial" data-tooltip="{{localize "MUTANT_CHARGEN.Name.Reroll"}}"><span class="mutant-chargen-icon"></span><span class="label">{{localize "MUTANT_CHARGEN.Rolls.Roll"}}</span></button>
+        {{/if}}
+      </div>
+
+      {{#if name.examples.length}}
+        <h3 class="mutant-chargen-ideas-title">{{localize "MUTANT_CHARGEN.Name.Examples"}}</h3>
+        <div class="mutant-chargen-ideas short">
+          {{#each name.examples}}
+            <button type="button" data-action="useExample" data-value="{{this}}">{{this}}</button>
+          {{/each}}
+        </div>
+      {{/if}}
+
+      <p class="mutant-chargen-preview">{{localize "MUTANT_CHARGEN.Name.FullName"}}: <strong class="mutant-chargen-fullname">{{#if name.fullName}}{{name.fullName}}{{else}}—{{/if}}</strong></p>
+    {{/if}}
+
+    {{#if isChassis}}
+      <p class="mutant-chargen-rule">{{localize "MUTANT_CHARGEN.Chassis.Hint"}}</p>
+      {{#each chassis.slots}}
+        <fieldset class="mutant-chargen-chassis-slot">
+          <legend><span class="mutant-chargen-icon" style="{{icon}}"></span> {{label}}</legend>
+          <div class="mutant-chargen-parts">
+            {{#each parts}}
+              <button type="button" class="mutant-chargen-part{{#if selected}} selected{{/if}}" data-action="pickPart" data-slot="{{../id}}" data-value="{{id}}">
+                <span class="title">{{name}}{{#if scrap}} <span class="mutant-chargen-icon" style="{{@root.chassis.scrapIcon}}" data-tooltip="{{localize "MUTANT_CHARGEN.Chassis.Scrap"}}"></span>{{/if}}</span>
+                {{#if description}}<span class="description">{{description}}</span>{{/if}}
+                <span class="stats">
+                  <span data-tooltip="Servos">SER {{servos}}</span>
+                  <span data-tooltip="Stability">STA {{stability}}</span>
+                  <span data-tooltip="Processor">PRO {{processor}}</span>
+                  <span data-tooltip="Network">NET {{network}}</span>
+                  <span data-tooltip="Modules"><span class="mutant-chargen-icon" style="{{@root.chassis.modulesIcon}}"></span> {{modules}}</span>
+                  <span data-tooltip="Armor"><span class="mutant-chargen-icon" style="{{@root.chassis.armorIcon}}"></span> {{armor}}</span>
+                </span>
+              </button>
+            {{/each}}
+          </div>
+        </fieldset>
+      {{/each}}
+
+      <div class="mutant-chargen-totals">
+        {{#each chassis.attributes}}
+          <div class="total"><span class="mutant-chargen-icon" style="{{icon}}"></span><span class="label">{{label}}</span><span class="value">{{value}}</span></div>
+        {{/each}}
+        <div class="total"><span class="mutant-chargen-icon" style="{{chassis.modulesIcon}}"></span><span class="label">{{localize "MUTANT_CHARGEN.Chassis.Modules"}}</span><span class="value">{{chassis.modules}}</span></div>
+        <div class="total"><span class="mutant-chargen-icon" style="{{chassis.armorIcon}}"></span><span class="label">{{localize "MUTANT_CHARGEN.Chassis.Armor"}}</span><span class="value">{{chassis.armor}}</span></div>
+      </div>
+      {{#if chassis.lowAttribute}}<p class="notification warning">{{localize "MUTANT_CHARGEN.Chassis.LowAttribute"}}</p>{{/if}}
+    {{/if}}
+
+    {{#if isAppearance}}
+      <p class="mutant-chargen-rule">{{localize "MUTANT_CHARGEN.Appearance.Hint"}}</p>
+      {{#if appearance.note}}<p class="mutant-chargen-rule"><strong>{{appearance.note}}</strong></p>{{/if}}
+      <textarea data-bind="appearance" rows="5" placeholder="{{localize "MUTANT_CHARGEN.Appearance.Placeholder"}}">{{appearance.text}}</textarea>
+
+      {{#if appearance.groups.length}}
+        <div class="mutant-chargen-looks">
+          {{#each appearance.groups}}
+            <div class="column{{#if wide}} wide{{/if}}">
+              <h3 class="mutant-chargen-ideas-title">{{label}}</h3>
+              {{#each items}}
+                <button type="button" data-action="addLook" data-category="{{../category}}" data-value="{{this}}">{{this}}</button>
+              {{/each}}
+            </div>
+          {{/each}}
+        </div>
+      {{/if}}
+    {{/if}}
+
+    {{#if isPoints}}
+      <p class="mutant-chargen-rule">{{points.source}} {{points.rule}}</p>
+
+      <p class="mutant-chargen-points-left{{#if points.over}} over{{/if}}{{#if points.done}} done{{/if}}" aria-live="polite">
+        {{localize "MUTANT_CHARGEN.AttributePoints.Left"}}: <strong>{{points.left}}</strong> / {{points.total}}
+      </p>
+
+      <div class="mutant-chargen-points{{#if points.compact}} compact{{/if}}">
+        {{#each points.rows}}
+          <div class="mutant-chargen-point-row{{#if specialist}} specialist{{/if}}" style="{{icon}}">
+            <span class="mutant-chargen-icon"></span>
+            <div class="name">
+              <span class="title">{{label}}{{#if same}} <span class="same">({{same}})</span>{{/if}}</span>
+              {{#if detail}}<span class="detail">{{detail}}</span>{{/if}}
+              {{#each tags}}<span class="tag{{#if minor}} minor{{/if}}" {{#if tooltip}}data-tooltip="{{tooltip}}"{{/if}}>{{label}}</span>{{/each}}
+            </div>
+            <span class="pips" aria-hidden="true">
+              {{#each pips}}<span class="pip{{#if filled}} filled{{/if}}{{#if locked}} locked{{/if}}"></span>{{/each}}
+            </span>
+            <button type="button" class="step" data-action="changePoint" data-key="{{key}}" data-delta="-1" aria-label="{{label}} -1" {{#unless canLower}}disabled{{/unless}}>&minus;</button>
+            <span class="value">{{value}}</span>
+            <button type="button" class="step" data-action="changePoint" data-key="{{key}}" data-delta="1" aria-label="{{label}} +1" {{#unless canRaise}}disabled{{/unless}}>+</button>
+          </div>
+        {{/each}}
+      </div>
+      {{#if points.over}}<p class="notification warning">{{points.tooMany}}</p>{{/if}}
+    {{/if}}
+
+    {{#each blocks}}
+      {{#if isNote}}<p class="mutant-chargen-rule">{{#if strong}}<strong>{{text}}</strong>{{else}}{{text}}{{/if}}</p>{{/if}}
+
+      {{#if isToggle}}
+        <div class="mutant-chargen-toggle {{layout}}" role="group" aria-label="{{label}}">
+          <span class="question">{{label}}</span>
+          <div class="choices">
+          {{#each options}}
+            <button type="button" data-action="setOption" data-field="{{../field}}" data-value="{{value}}" class="{{#if selected}}selected{{/if}}" aria-pressed="{{#if selected}}true{{else}}false{{/if}}"{{#if locked}} disabled{{/if}}>{{label}}</button>
+          {{/each}}
+          </div>
+          {{#if locked}}<span class="detail"><i class="fa-solid fa-lock"></i> {{localize "MUTANT_CHARGEN.Pages.Locked"}}</span>{{/if}}
+        </div>
+      {{/if}}
+
+      {{#if isRolls}}
+        <section class="mutant-chargen-task{{#if task}}{{#if missing}} todo{{else}} done{{/if}}{{/if}}">
+        {{#if title}}
+          <header class="mutant-chargen-task-title">
+            {{#if task}}<span class="mutant-chargen-icon" style="{{#if missing}}{{@root.icons.todo}}{{else}}{{@root.icons.done}}{{/if}}"></span>{{/if}}
+            <h3>{{title}}</h3>
+            {{#if counter}}<span class="counter" aria-live="polite">{{counter}}</span>{{/if}}
+          </header>
+        {{/if}}
+        <div class="mutant-chargen-rolls">
+          {{#each rows}}
+            <div class="mutant-chargen-roll{{#if done}} done{{/if}}">
+              <span class="mutant-chargen-icon" style="{{icon}}"></span>
+              <span class="title">{{label}}{{#if optional}} <span class="same">({{localize "MUTANT_CHARGEN.Rolls.Optional"}})</span>{{/if}}</span>
+              {{#if detail}}<span class="detail">{{detail}}</span>{{/if}}
+              {{#if done}}
+                <span class="value">{{value}}</span>
+                {{#if canReroll}}<button type="button" class="mutant-chargen-button" data-action="roll" style="{{@root.icons.rollAgain}}" data-key="{{key}}"><span class="mutant-chargen-icon"></span><span class="label">{{localize "MUTANT_CHARGEN.Rolls.Again"}}</span></button>{{/if}}
+                {{#if canClear}}<button type="button" class="mutant-chargen-button" data-action="clearRoll" style="{{@root.icons.remove}}" data-key="{{key}}"><span class="mutant-chargen-icon"></span><span class="label">{{localize "MUTANT_CHARGEN.Rolls.Clear"}}</span></button>{{/if}}
+              {{else}}
+                <button type="button" class="mutant-chargen-button roll" data-action="roll" style="{{@root.icons.roll}}" data-key="{{key}}"><span class="mutant-chargen-icon"></span><span class="label">{{localize "MUTANT_CHARGEN.Rolls.Roll"}} {{formula}}</span></button>
+              {{/if}}
+            </div>
+          {{/each}}
+        </div>
+        </section>
+      {{/if}}
+
+      {{#if isItems}}
+        <section class="mutant-chargen-task{{#if task}}{{#if missing}} todo{{else}} done{{/if}}{{/if}}">
+        {{#if title}}
+          <header class="mutant-chargen-task-title">
+            {{#if task}}<span class="mutant-chargen-icon" style="{{#if missing}}{{@root.icons.todo}}{{else}}{{@root.icons.done}}{{/if}}"></span>{{/if}}
+            <h3>{{title}}</h3>
+            {{#if counter}}<span class="counter" aria-live="polite">{{counter}}</span>{{/if}}
+          </header>
+        {{/if}}
+        {{#if lost}}<p class="notification warning">{{lost}}</p>{{/if}}
+        <div class="mutant-chargen-items">
+          {{#each cards}}
+            <article class="mutant-chargen-item{{#if selected}} selected{{/if}}{{#if fixed}} fixed{{/if}}{{#if full}} full{{/if}}" data-id="{{id}}" data-key="{{key}}" data-uuid="{{uuid}}" {{#unless fixed}}data-action="pickItem"{{/unless}}>
+              <header>
+                {{#if fixed}}
+                  <div class="pick">
+                    {{#if img}}<img src="{{img}}" alt="">{{else}}<span class="mutant-chargen-icon" style="{{icon}}"></span>{{/if}}
+                    <span class="title">{{name}}</span>
+                    {{#if detail}}<span class="detail">{{detail}}</span>{{/if}}
+                  </div>
+                {{else}}
+                  <button type="button" class="pick" data-action="pickItem" aria-pressed="{{#if selected}}true{{else}}false{{/if}}">
+                    {{#if img}}<img src="{{img}}" alt="">{{else}}<span class="mutant-chargen-icon" style="{{icon}}"></span>{{/if}}
+                    <span class="title">{{name}}</span>
+                    {{#if detail}}<span class="detail">{{detail}}</span>{{/if}}
+                  </button>
+                {{/if}}
+                {{#if canUnfold}}
+                  <button type="button" class="mutant-chargen-button {{#if unfolded}}selected{{/if}}" data-action="unfoldItem" style="{{@root.icons.read}}" aria-expanded="{{#if unfolded}}true{{else}}false{{/if}}" data-tooltip="{{localize "MUTANT_CHARGEN.Items.Unfold"}}"><span class="mutant-chargen-icon"></span><span class="label">{{localize "MUTANT_CHARGEN.Items.Read"}}</span></button>
+                {{/if}}
+                {{#if uuid}}
+                  <button type="button" class="mutant-chargen-button" data-action="openItem" style="{{@root.icons.open}}" data-tooltip="{{localize "MUTANT_CHARGEN.Items.Open"}}"><span class="mutant-chargen-icon"></span><span class="label">{{localize "MUTANT_CHARGEN.Items.Sheet"}}</span></button>
+                {{/if}}
+              </header>
+              {{#if description}}<div class="description">{{{description}}}</div>{{/if}}
+            </article>
+          {{/each}}
+        </div>
+        </section>
+      {{/if}}
+
+      {{#if isText}}
+        <div class="mutant-chargen-text">
+          {{#if title}}<h3 class="mutant-chargen-subtitle">{{title}}</h3>{{/if}}
+          {{#if hint}}<p class="mutant-chargen-rule">{{hint}}</p>{{/if}}
+          {{#if single}}
+            <input type="text" autocomplete="off" data-bind="{{field}}" value="{{value}}" placeholder="{{placeholder}}" {{#if title}}aria-label="{{title}}"{{/if}}>
+          {{else}}
+            <textarea data-bind="{{field}}" rows="{{lines}}" placeholder="{{placeholder}}" {{#if title}}aria-label="{{title}}"{{/if}}>{{value}}</textarea>
+          {{/if}}
+          {{#if suggestions.length}}
+            <h3 class="mutant-chargen-ideas-title">{{localize "MUTANT_CHARGEN.Pages.Ideas"}}</h3>
+            <div class="mutant-chargen-ideas">
+              {{#each suggestions}}<button type="button" data-action="useText" data-field="{{../field}}" data-value="{{this}}">{{this}}</button>{{/each}}
+            </div>
+          {{/if}}
+        </div>
+      {{/if}}
+
+      {{#if isParty}}
+        <div class="mutant-chargen-party">
+          <h3 class="mutant-chargen-subtitle">{{localize "MUTANT_CHARGEN.Relationships.Party"}}</h3>
+          {{#each rows}}
+            <div class="row">
+              <input type="text" autocomplete="off" class="pc" data-key="name" data-pc="{{index}}" value="{{name}}" placeholder="{{localize "MUTANT_CHARGEN.Relationships.PcName"}}" aria-label="{{localize "MUTANT_CHARGEN.Relationships.PcName"}}">
+              <input type="text" autocomplete="off" data-key="text" data-pc="{{index}}" value="{{text}}" placeholder="{{localize "MUTANT_CHARGEN.Relationships.PcText"}}" aria-label="{{localize "MUTANT_CHARGEN.Relationships.PcText"}}">
+              <button type="button" class="mutant-chargen-button buddy{{#if buddy}} selected{{/if}}" data-action="setBuddy" style="{{@root.icons.buddy}}" data-pc="{{index}}" aria-pressed="{{#if buddy}}true{{else}}false{{/if}}" data-tooltip="{{localize "MUTANT_CHARGEN.Relationships.BuddyHint"}}"><span class="mutant-chargen-icon"></span><span class="label">{{localize "MUTANT_CHARGEN.Relationships.Buddy"}}</span></button>
+              <button type="button" class="mutant-chargen-button" data-action="removePc" style="{{@root.icons.remove}}" data-pc="{{index}}"><span class="mutant-chargen-icon"></span><span class="label">{{localize "MUTANT_CHARGEN.Relationships.Remove"}}</span></button>
+            </div>
+          {{/each}}
+          <div class="mutant-chargen-party-add">
+            <button type="button" class="mutant-chargen-button" data-action="addPc" style="{{@root.icons.newPc}}"><span class="mutant-chargen-icon"></span><span class="label">{{localize "MUTANT_CHARGEN.Relationships.AddNew"}}</span></button>
+            <button type="button" class="mutant-chargen-button {{#if picking}}selected{{/if}}" data-action="togglePicker" style="{{@root.icons.existingPc}}" aria-expanded="{{#if picking}}true{{else}}false{{/if}}"><span class="mutant-chargen-icon"></span><span class="label">{{localize "MUTANT_CHARGEN.Relationships.AddExisting"}}</span></button>
+          </div>
+          {{#if picking}}
+            <div class="mutant-chargen-picker">
+              {{#if known.length}}
+                <input type="search" autocomplete="off" data-filter placeholder="{{localize "MUTANT_CHARGEN.Relationships.Search"}}" aria-label="{{localize "MUTANT_CHARGEN.Relationships.Search"}}">
+                <div class="mutant-chargen-ideas">
+                  {{#each known}}<button type="button" data-action="addPc" data-name="{{name}}" data-search="{{search}}"><span class="title">{{name}}</span>{{#if folder}} <span class="detail">{{folder}}</span>{{/if}}</button>{{/each}}
+                </div>
+              {{else}}<p class="mutant-chargen-rule">{{localize "MUTANT_CHARGEN.Relationships.NoneExisting"}}</p>{{/if}}
+            </div>
+          {{/if}}
+          <h3 class="mutant-chargen-ideas-title">{{localize "MUTANT_CHARGEN.Pages.Ideas"}}</h3>
+          <div class="mutant-chargen-ideas">
+            {{#each suggestions}}<button type="button" data-action="useRelationship" data-value="{{this}}">… {{this}}</button>{{/each}}
+          </div>
+        </div>
+      {{/if}}
+
+      {{#if isSum}}
+        <div class="mutant-chargen-sum">
+          {{#each parts}}<div class="part"><span class="label">{{label}}</span><span class="value">{{value}}</span></div>{{/each}}
+          <div class="part total"><span class="label">{{title}}</span><span class="value">{{total}}</span></div>
+        </div>
+      {{/if}}
+    {{/each}}
+
+    <footer class="mutant-chargen-nav">
+      <button type="button" class="mutant-chargen-button large" data-action="back" style="{{@root.icons.back}}"><span class="mutant-chargen-icon left"></span><span class="label">{{localize "MUTANT_CHARGEN.Wizard.Back"}}</span></button>
+      {{#unless isChoice}}
+        {{#if isLast}}<button type="button" class="mutant-chargen-button large" data-action="next" style="{{@root.icons.create}}"><span class="mutant-chargen-icon"></span><span class="label">{{localize "MUTANT_CHARGEN.Wizard.Finish"}}</span></button>
+        {{else}}<button type="button" class="mutant-chargen-button large" data-action="next" style="{{@root.icons.next}}"><span class="mutant-chargen-icon right"></span><span class="label">{{localize "MUTANT_CHARGEN.Wizard.Next"}}</span></button>{{/if}}
+      {{/unless}}
+    </footer>
+  {{/if}}
+</section>

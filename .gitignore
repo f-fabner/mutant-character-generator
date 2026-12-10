@@ -1,0 +1,22 @@
+# Dependencies / build
+node_modules/
+dist/
+*.zip
+
+# Compiled packs (LevelDB) — version the source, not the binary
+packs/**/*.ldb
+packs/**/LOCK
+packs/**/LOG*
+packs/**/CURRENT
+packs/**/MANIFEST-*
+
+# OS / editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
+
+# Raw recordings and originals (kept locally, not in the repo)
+media-raw/

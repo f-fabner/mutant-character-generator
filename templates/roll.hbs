@@ -1,0 +1,12 @@
+<div class="myz chat-item mutant-chargen-roll-card">
+  <div class="border">
+    <h3>{{label}}</h3>
+    <hr>
+    <div class="dices-result flex-center">
+      {{#each dice}}<div class="dice"><img src="systems/{{../system}}/ui/dice-{{type}}-{{value}}.png" alt="{{value}}" title="{{value}}"></div>{{/each}}
+    </div>
+    <h4 class="total">{{sum}}<strong>{{total}}</strong></h4>
+    {{#if result}}<h3 class="result">{{result}}</h3>{{/if}}
+    <hr>
+  </div>
+</div>

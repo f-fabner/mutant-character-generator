@@ -1,0 +1,657 @@
+{
+  "MUTANT_CHARGEN": {
+    "WrongSystem": "Attention: this module only works with the Mutant: Year Zero system.",
+    "Wizard": {
+      "Title": "Mutant Character Generator",
+      "Open": "Create character",
+      "PickRole": "Choose your role",
+      "PickKind": "Choose your kind",
+      "LineMissing": "If you want to use the grayed-out roles, the official module of the book must be active, or ask your GM to create generic Items.",
+      "LineMissingGM": "If you want to use the grayed-out roles, the official module of the book must be active, or create generic Items, with only the name and the type.",
+      "Next": "Next",
+      "Back": "Back",
+      "Finish": "Generate character",
+      "ChooseOne": "Select an option to continue.",
+      "Predisposition": "Predisposition",
+      "KeyAttribute": "Key attribute",
+      "FindItems": "Check Items",
+      "StartOver": "Restart",
+      "StartOverText": "This will erase all the answers and all the rolls made for this character. Do you want to restart?",
+      "Resumed": "You are back where you left off. To start from the beginning, click the Restart button."
+    },
+    "Lines": {
+      "core": "Mutant: Year Zero",
+      "genlab": "Genlab Alpha",
+      "mechatron": "Mechatron",
+      "elysium": "Elysium",
+      "adastra": "Ad Astra"
+    },
+    "Roles": {
+      "enforcer": "Enforcer",
+      "gearhead": "Gearhead",
+      "stalker": "Stalker",
+      "fixer": "Fixer",
+      "dogHandler": "Dog Handler",
+      "chronicler": "Chronicler",
+      "boss": "Boss",
+      "grunt": "Grunt",
+      "warrior": "Warrior",
+      "seer": "Seer",
+      "healer": "Healer",
+      "hunter": "Hunter",
+      "scavenger": "Scavenger",
+      "battleRobot": "Battle Robot",
+      "cleaningRobot": "Cleaning Robot",
+      "companionRobot": "Companion Robot",
+      "coordinationRobot": "Coordination Robot",
+      "industrialRobot": "Industrial Robot",
+      "protocolRobot": "Protocol Robot",
+      "scrapRobot": "Scrap Robot",
+      "securityRobot": "Security Robot",
+      "investigator": "Investigator",
+      "officer": "Officer",
+      "procurator": "Procurator",
+      "scholar": "Scholar",
+      "soldier": "Soldier",
+      "technician": "Technician",
+      "pilot": "Pilot"
+    },
+    "Kinds": {
+      "mutant": "Mutant",
+      "animal": "Mutant Animal",
+      "robot": "Robot",
+      "human": "Human"
+    },
+    "Steps": {
+      "name": "Name",
+      "appearance": "Appearance",
+      "attributes": "Attributes",
+      "skills": "Skills",
+      "talent": "Talent",
+      "mutation": "Mutation",
+      "relationships": "Relationships",
+      "dream": "Big dream",
+      "gear": "Gear",
+      "ark": "The Ark",
+      "den": "Den",
+      "house": "House",
+      "age": "Age",
+      "reputation": "Reputation",
+      "home": "Home",
+      "patrol": "Patrol",
+      "patrolLeader": "Patrol leader",
+      "animalType": "Animal type",
+      "animalPowers": "Animal powers",
+      "rank": "Rank",
+      "chassis": "Chassis parts",
+      "programs": "Programs",
+      "secondaryFunction": "Secondary function",
+      "modules": "Modules",
+      "hierarchy": "Hierarchy",
+      "personality": "Personality",
+      "item": "Item",
+      "contacts": "Contacts"
+    },
+    "Settings": {
+      "Language": {
+        "Name": "Language option",
+        "Hint": "Choose your language here."
+      },
+      "Debug": {
+        "Name": "Debug mode",
+        "Hint": "Shows additional information in the console."
+      },
+      "Check": {
+        "Name": "Item check",
+        "Hint": "Looks for all the Items the generator uses and lists the ones that are not found, with the closest names.",
+        "Label": "Check the Items"
+      }
+    },
+    "Languages": {
+      "auto": "Same as Foundry",
+      "en": "English",
+      "pt-BR": "Português (Brasil)"
+    },
+    "Houses": {
+      "warburg": {
+        "Name": "Warburg",
+        "Description": "The producers: from food and materials to energy. Everything that keeps an enclave running."
+      },
+      "fortescue": {
+        "Name": "Fortescue",
+        "Description": "The defenders. They are loyal, proud and always follow orders."
+      },
+      "morningstar": {
+        "Name": "Morningstar",
+        "Description": "Culture. Creators of art, history and parties."
+      },
+      "kilgore": {
+        "Name": "Kilgore",
+        "Description": "Explorers and seekers of answers."
+      }
+    },
+    "AnimalTypes": {
+      "dog": {
+        "Name": "Dog",
+        "Species": "Dog, fox, wolf",
+        "Names": "Write the name of your animal or choose an example below. For dogs, names of famous astronauts or planets."
+      },
+      "cat": {
+        "Name": "Cat",
+        "Species": "Cat, cougar, lynx",
+        "Names": "Write the name of your animal or choose an example below. For cats, names from Ancient Rome."
+      },
+      "rat": {
+        "Name": "Rat",
+        "Species": "Rat, mouse, squirrel",
+        "Names": "Write the name of your animal or choose an example below. For rats, names of composers."
+      },
+      "bear": {
+        "Name": "Bear",
+        "Species": "Bear, raccoon",
+        "Names": "Write the name of your animal or choose an example below. For bears, names of film personalities."
+      },
+      "ape": {
+        "Name": "Ape",
+        "Species": "Chimpanzee, gorilla, orangutan",
+        "Names": "Write the name of your animal or choose an example below. For apes, names of renowned physicists."
+      },
+      "rabbit": {
+        "Name": "Rabbit",
+        "Species": "Rabbit, hare",
+        "Names": "Write the name of your animal or choose an example below. For rabbits, names of football players."
+      },
+      "badger": {
+        "Name": "Badger",
+        "Species": "Badger, wolverine, weasel",
+        "Names": "Write the name of your animal or choose an example below. For badgers, names of hockey players or winter sports athletes."
+      },
+      "reptile": {
+        "Name": "Reptile",
+        "Species": "Lizard, frog, toad, turtle",
+        "Names": "Write the name of your animal or choose an example below. For reptiles, names of music celebrities."
+      },
+      "moose": {
+        "Name": "Moose",
+        "Species": "Moose, deer, reindeer",
+        "Names": "Write the name of your animal or choose an example below. For moose, names of poets and novelists."
+      }
+    },
+    "Attributes": {
+      "strength": "Strength",
+      "agility": "Agility",
+      "wits": "Wits",
+      "empathy": "Empathy",
+      "instinct": "Instinct",
+      "servos": "Servos",
+      "stability": "Stability",
+      "processor": "Processor",
+      "network": "Network"
+    },
+    "Name": {
+      "Placeholder": "Write your name here",
+      "Number": "Laboratory number",
+      "Serial": "Serial number",
+      "Reroll": "Roll another number",
+      "Examples": "Examples below",
+      "FullName": "Full name",
+      "Missing": "You still need to fill in your name.",
+      "Rules": {
+        "mutant": "Write your name or choose one of the examples below.",
+        "human": "Write your name or choose one of the examples below. Your last name comes from the House you chose.",
+        "animal": "Choose the name you were given in the laboratory. By custom, animals have a 2-digit number that tells the siblings of a litter apart.",
+        "robot": "A nickname a human would have given you, plus your serial number, made of 3 letters and 3 numbers.",
+        "junkRobot": "Your character doesn't have a serial number, so any name will do."
+      }
+    },
+    "Appearance": {
+      "Hint": "Describe your character, or just click the suggestions to get ideas of what they are like. It changes nothing in the game, it will only appear in the description on your sheet.",
+      "Placeholder": "Describe here the features of your face, body and clothes, and how you move and behave.",
+      "UniformNote": "Your uniform or clothing shows the colors of your House. {house}: {color}.",
+      "ChassisNote": "Your appearance comes from the parts chosen for your chassis. You can click to choose colors and other details.",
+      "Categories": {
+        "face": "Face",
+        "body": "Body",
+        "clothing": "Clothing",
+        "uniform": "Uniform",
+        "color": "Color",
+        "voice": "Voice",
+        "features": "Features",
+        "chassis": "Chassis"
+      }
+    },
+    "Chassis": {
+      "Hint": "Choose the parts of your chassis: head, torso and undercarriage. Your attributes are the sum of them. In a Mechatron-7 campaign, the parts are limited: agree with your group and your GM. In other campaigns, everything is allowed.",
+      "Slots": {
+        "head": "Head",
+        "torso": "Torso",
+        "undercarriage": "Undercarriage"
+      },
+      "Modules": "Modules",
+      "Armor": "Armor",
+      "Scrap": "Scrap parts are always available.",
+      "Missing": "You still need to choose a head, a torso and an undercarriage to continue.",
+      "LowAttribute": "One of your attributes is 0, but it must be at least 1 and at most 6. Check this chassis with your GM."
+    },
+    "Ages": {
+      "Years": "{years} years",
+      "AttributePoints": "attribute points",
+      "SkillPoints": "skill points",
+      "young": {
+        "Name": "Young",
+        "Description": "Physical peak and little knowledge."
+      },
+      "middleAged": {
+        "Name": "Middle Aged",
+        "Description": "Balance between body and mind."
+      },
+      "old": {
+        "Name": "Old",
+        "Description": "The body no longer responds well, but the mind is better than ever."
+      },
+      "youngster": {
+        "Name": "Youngster",
+        "Description": "Strong, fast and proactive."
+      },
+      "mature": {
+        "Name": "Mature",
+        "Description": "Balance: less strength, but more experience."
+      },
+      "elder": {
+        "Name": "Elder",
+        "Description": "Reduced physical ability, but you have more experience than most."
+      }
+    },
+    "AttributePoints": {
+      "Left": "Points left",
+      "MutantSource": "You have {points} points to distribute among the attributes.",
+      "AgeSource": "Because of your age ({age}), you have {points} points to distribute among the attributes.",
+      "RuleOneKey": "Attributes start between 2 and 4. Your key attribute, {key}, can go up to 5.",
+      "RuleTwoKeys": "Attributes start between 2 and 4. Your key attribute, from your role ({first}) or your animal type ({second}), can go up to 5, but only one of them.",
+      "KeyOf": "Key: {source}",
+      "HouseTag": "House {house}",
+      "HouseHint": "The special attribute of your House. When you push a roll, you can reroll any of the dice.",
+      "Missing": "To continue, you have to spend all your attribute points.",
+      "TooMany": "You spent more points than you have. Lower these values."
+    },
+    "SkillPoints": {
+      "MutantSource": "You have {points} points to distribute among the skills.",
+      "RobotSource": "You have {points} points to distribute among the programs.",
+      "AgeSource": "Because of your age ({age}), you have {points} points to distribute among the skills.",
+      "Rule": "Skills start at 3 at most. {skill}, the special skill of your role ({role}), already comes with at least 1 point.",
+      "RobotRule": "All programs start at 3 at most. {skill}, the special program of your role ({role}), already comes with at least 1 point.",
+      "SpecialistTag": "{role}",
+      "Missing": "Finish distributing your points to continue.",
+      "TooMany": "You used more points than you have. Lower a skill to continue."
+    },
+    "Talent": {
+      "Hint": "Choose one of the three starting talents of the {role}.",
+      "RobotHint": "Choose one of the three secondary functions of the {role}.",
+      "Missing": "You still need to choose a talent to continue.",
+      "RobotMissing": "You still need to choose a secondary function to continue.",
+      "Implant": "Implant",
+      "ImplantMissing": "You still need to choose an implant to continue."
+    },
+    "Pages": {
+      "Yes": "Yes",
+      "No": "No",
+      "Ideas": "Quick suggestions",
+      "ChooseOption": "Select an option to continue.",
+      "Locked": "This has already been rolled. Only the GM can change it."
+    },
+    "Rolls": {
+      "Roll": "Roll",
+      "Optional": "optional",
+      "Again": "Roll again",
+      "Clear": "Take it back",
+      "Missing": "Roll all the remaining dice to continue.",
+      "Title": "Roll the dice"
+    },
+    "Items": {
+      "Open": "Open the Item",
+      "Unfold": "Shows or hides the text",
+      "Counter": "Chosen: {picked} / {total}",
+      "Full": "You reached the limit of {total}. Click one of the chosen ones to unselect it.",
+      "Missing": "You still have to choose some things you are entitled to.",
+      "NotFound": "I couldn't find these Items: {names}. You can choose them anyway. The official module may not be active, its compendium may be hidden, or the Item may have another name.",
+      "Read": "Read",
+      "Sheet": "Open"
+    },
+    "Mutation": {
+      "Hint": "Roll a random mutation. You can have a second mutation, but you will lose a point in one attribute.",
+      "Roll": "Mutation",
+      "RollSecond": "Mutation number 2",
+      "Cost": "The second mutation will lower",
+      "Points": "MP at the start of each session: {points}",
+      "Method": "Source of your mutation",
+      "Methods": {
+        "core": "Roll from the core book",
+        "all": "Roll from all the books and expansions",
+        "psionic": "Roll psionics only",
+        "choose": "Choose from the list below"
+      },
+      "ChooseHint": "Below are all the mutations from the core book and all the expansions. Decide with your GM, if they allow it.",
+      "ChooseSecond": "Would you like a second mutation?"
+    },
+    "AnimalPowers": {
+      "Hint": "Animal type: {type}. Animal powers to choose: {count}.",
+      "Tainted": "Are you tainted? If so, you will have only one animal power, plus a random mutation and a lower Rank.",
+      "TaintedName": "Tainted",
+      "Points": "FP at the start of each session: 2",
+      "TaintedPoints": "1 FP and 1 MP at the start of each session."
+    },
+    "Contacts": {
+      "Hint": "People you can trade favors with. Contacts to choose, according to your age ({age}): {count}. Two players can't have the same contact. Agree with your GM or group.",
+      "Psionic": "Are you psionic? If so, agree with your GM, because you will have no contacts and a lower Reputation, but you get a random mental mutation.",
+      "PsionicName": "Psionic",
+      "Influence": "Influence Points",
+      "InfluenceHint": "At the start of each session, you receive Influence Points according to the Control of your House ({house}). Ask your GM."
+    },
+    "Modules": {
+      "Hint": "Number of modules in your chassis: {count}. The robots in the group can't repeat the same module, if you are playing in Mechatron-7.",
+      "Dummy": "Choose which module the Dummy Module pretends to be",
+      "Energy": "EP at the start of the game: {points}"
+    },
+    "Rank": {
+      "Hint": "Your place in the hierarchy, according to your age and role. This can change."
+    },
+    "Reputation": {
+      "Hint": "The respect you have among humans, according to your age and profession. It can change during the game."
+    },
+    "Hierarchy": {
+      "Hint": "The ranking of your place in the Collective, according to your model. Robots usually obey the orders of those above them."
+    },
+    "Relationships": {
+      "Hint": "Describe each of the other player characters in a short sentence, and choose the one closest to you as your buddy.",
+      "Party": "Player characters",
+      "PcName": "Character",
+      "PcText": "What connects the two of you?",
+      "Buddy": "Buddy",
+      "BuddyHint": "This is the character closest to you",
+      "Remove": "Remove",
+      "Hate": "NPC you hate",
+      "Rival": "NPC who is your rival",
+      "Protect": "NPC you want to protect",
+      "NpcPlaceholder": "Who is it, and why?",
+      "AddNew": "New character",
+      "AddExisting": "Existing character",
+      "Search": "Search by name or folder",
+      "NoneExisting": "There are no other player characters in this world."
+    },
+    "Dream": {
+      "Hint": "Say what you want most in this world. If you like, leave it for later."
+    },
+    "Personality": {
+      "Hint": "Robots were given personalities so that humans would get used to them and want to be near them. Describe yours in a few words."
+    },
+    "Gear": {
+      "Hint": "Starting gear according to your role ({role}). The results appear in the chat and stay saved here.",
+      "Origin": "Where is your character from?",
+      "Origins": {
+        "enclave": "The enclave",
+        "zone": "The Zone, after the fall of the enclave"
+      },
+      "bullets": "Bullets",
+      "grub": "Grub (rations)",
+      "water": "Water (rations)",
+      "credits": "Credits",
+      "arrows": "Arrows",
+      "rockets": "Gyrojet rockets",
+      "Ammo": {
+        "arrows": "arrows",
+        "rockets": "rockets"
+      },
+      "With": "with {ammo}",
+      "Artifact": "Random artifact",
+      "ChooseOne": "Choose one",
+      "ChooseMany": "Choose {count}",
+      "Included": "You also start with",
+      "Nothing": "Your role starts without any gear.",
+      "Buy": "You can also buy more gear with your bullets. Talk to your GM."
+    },
+    "Ark": {
+      "Hint": "Your group will create the Ark together with the GM, and this can be changed later. Write down any ideas you have here, or simply leave it empty.",
+      "Name": "Name of the Ark",
+      "Notes": "Notes"
+    },
+    "Den": {
+      "Hint": "Describe where you sleep, who sleeps near you and where in the Ark this place is. You can also leave it blank.",
+      "AnimalHint": "Describe the place in your habitat where you rest to recover your Wits. You can keep items stored there when you are not carrying them."
+    },
+    "Home": {
+      "Hint": "As a judicator, you have a home. It usually has only one room, in the upper part of the enclave or further down. Describe it in just a few words."
+    },
+    "Patrol": {
+      "Hint": "All the judicators are in the same patrol. Agree on a shift, the number and, if you like, a nickname. You can also leave it empty.",
+      "Shift": "Shift",
+      "Number": "Number",
+      "Nickname": "Nickname"
+    },
+    "PatrolLeader": {
+      "Hint": "At the start of the first session, the players vote for the leader, and then the GM starts the strategic turn. Write the name here if you already know it, or leave it empty.",
+      "Name": "Patrol leader"
+    },
+    "Check": {
+      "Title": "Item check",
+      "Hint": "The generator finds the Items by name. Without the Item, the player sees only the name.",
+      "Summary": "Items found: {found} of {total}",
+      "Again": "Check again",
+      "ShowAll": "Show all",
+      "OnlyMissing": "Show only the missing ones",
+      "Copy": "Copy the list of missing Items",
+      "Copied": "List copied.",
+      "Inactive": "The official module is not active.",
+      "Similar": "Similar",
+      "Categories": {
+        "talent": "Talents and secondary functions",
+        "mutation": "Mutations",
+        "animalPower": "Animal powers",
+        "contact": "Contacts",
+        "module": "Modules",
+        "implant": "Implants",
+        "gear": "Starting gear",
+        "artifact": "Random artifacts",
+        "chassis": "Chassis parts",
+        "skill": "Skills and programs"
+      },
+      "GenericHint": "Don't have these Items? Create the missing ones with the right name and type. The description and the bonus are up to you.",
+      "Create": "Create generic Items",
+      "CreateTitle": "Create generic Items",
+      "CreateText": "{count} Items will be created in this world, in a folder of the module, which will be visible to the players. They will only have the name and the type. If any of them already exists under another name, cancel and rename it first.",
+      "Created": "Items created: {count}",
+      "Use": "Use this",
+      "Undo": "Undo",
+      "ChooseHint": "Do you have the Item under another name? Click “Use this” next to it, or drag any Item to the row of the missing one. Your Item will not be changed.",
+      "WrongType": "This Item can't be used here. The types that can are: {types}.",
+      "WrongPlace": "Use an Item from the Items tab or, if you have one, from a compendium."
+    },
+    "Create": {
+      "Done": "The character {name} is ready.",
+      "Error": "The character could not be created. Nothing you chose was lost. Try again, or press F12 and check the errors in the console.",
+      "NeedsGM": "You don't have permission to create characters and no GM is online. Leave this window open and try again when the GM joins.",
+      "MutationPoints": "Mutation Points"
+    },
+    "Ideas": {
+      "Roles": {
+        "enforcer": {
+          "pcs": "owes you a favor you haven't called in yet.\nhas seen you cry and promised not to tell.\nonly gets into fights when you are around.",
+          "hate": "The one who laughs at you behind your back and vanishes when you turn around.\nThe bully who wants to take your place.",
+          "protect": "The person who tends your wounds without lecturing you.\nAn elderly neighbor everyone pushes around in line.",
+          "dreams": "To win a fight just by talking.\nTo teach the young ones to defend themselves."
+        },
+        "gearhead": {
+          "pcs": "is always pressing buttons without asking.\nwas the guinea pig for your first invention.\nbelieves you can fix anything.",
+          "hate": "The boss who only remembers you when something breaks.\nThe one who took your best project apart to sell the pieces.",
+          "protect": "The child who brings you broken toys to fix.\nThe scavenger who sets aside the best screws for you.",
+          "dreams": "To build a vehicle that goes farther than any other.\nTo have a workshop of your own, with everything in its place."
+        },
+        "stalker": {
+          "pcs": "once saved you from a false step.\nwants to learn your paths.\nalways carries too much baggage.",
+          "hate": "The scout who abandoned their own group.\nThe one who erased the marks you left on the trail.",
+          "protect": "The younger brother who wants to follow in your footsteps.\nThe traveler who shares a campfire with you.",
+          "dreams": "To find a green place, with clean water.\nTo open a safe route for everyone."
+        },
+        "fixer": {
+          "pcs": "still hasn't paid what they owe.\nthinks you charge too much.\nonce lied to save a deal of yours.",
+          "hate": "The supplier who disappeared with your advance payment.\nThe one who gave away your hideout in exchange for food.",
+          "protect": "The child who carries your messages.\nThe family that keeps your goods at home.",
+          "dreams": "To make a deal where everybody wins.\nTo save up enough to never go hungry again."
+        },
+        "dogHandler": {
+          "pcs": "pretends not to like your dog.\ngot bitten by your dog, and deserved it.\nsleeps better when your dog is on guard.",
+          "hate": "The owner who mistreats their own dogs.\nThe one who stole a puppy from you.",
+          "protect": "The child who shares food with your dog.\nThe old trainer who taught you everything.",
+          "dreams": "To see your dog grow old in peace.\nTo train a guard dog for every family."
+        },
+        "chronicler": {
+          "pcs": "appears in almost all of your stories.\nasked you not to write about that night.\nalways corrects the details of what you tell.",
+          "hate": "The one who tore up your first notebook.\nThe leader who demands to be the hero of every story.",
+          "protect": "The person who makes your ink and your paper.\nAn old man who tells the same story in a different way every day.",
+          "dreams": "To write a book that lasts longer than you do.\nTo tell the truth about the past, even if nobody likes it."
+        },
+        "boss": {
+          "pcs": "knows that you feel fear too.\nturned down a place in your gang.\nlaughs at your jokes one second too late.",
+          "hate": "The rival who buys the loyalty of your people.\nThe one who humiliated you before you had power.",
+          "protect": "The first person who believed in you.\nThe child of someone who died following your orders.",
+          "dreams": "To have people's respect without needing their fear.\nTo end the war between the gangs once and for all."
+        },
+        "grunt": {
+          "pcs": "shares their food with you without making a fuss.\nonce took the blame for a mistake of yours.\nthinks you should complain more.",
+          "hate": "The boss who keeps most of your food.\nThe coworker who turns others in to please those in charge.",
+          "protect": "The cook who fills your plate when nobody is looking.\nThe newcomer who hasn't learned to keep quiet yet.",
+          "dreams": "To say no to a boss and get away with it.\nTo have a room with a door and a key."
+        },
+        "warrior": {
+          "pcs": "has beaten you in training.\ncarries a weapon that used to be yours.\nthinks you fight to run away from something.",
+          "hate": "The warrior who learned all of your moves.\nThe one who took the glory for a victory of yours.",
+          "protect": "The youngster who wants to fight too soon.\nThe blacksmith who cares for your weapon as if it were her own.",
+          "dreams": "To see your people free and put the weapons away.\nTo defeat the only opponent who has ever beaten you."
+        },
+        "seer": {
+          "pcs": "asks about the future and never likes the answer.\nhas heard you talk in your sleep.\ntrusts your visions more than you do.",
+          "hate": "The seer who only says what the chief wants to hear.\nThe one who uses your predictions to scare others.",
+          "protect": "The child who started having the same dreams as you.\nThe old woman who taught you to read the signs.",
+          "dreams": "To spend a whole night without dreaming.\nTo prevent a tragedy that only you saw coming."
+        },
+        "healer": {
+          "pcs": "only comes to you when the wound has already gotten worse.\nfaints at the sight of blood.\nowes you their life and doesn't like to be reminded.",
+          "hate": "The healer who hides medicine from the poorest.\nThe one who blames you for a death.",
+          "protect": "The midwife who brought half the tribe into the world.\nThe helper who still trembles when it's time to stitch.",
+          "dreams": "To leave everything you know in writing for those who come after.\nTo discover a remedy that anyone can make at home."
+        },
+        "hunter": {
+          "pcs": "makes noise even when breathing.\nknows where your best hunting spot is.\nfaced the worst of winters with you.",
+          "hate": "The hunter who brags about other people's prey.\nThe one who sets traps everywhere and never comes back to check them.",
+          "protect": "The family that depends on your hunting to eat.\nThe old hunter who can no longer run.",
+          "dreams": "To find out what lies beyond the last fence.\nTo teach someone to hunt as well as you do."
+        },
+        "scavenger": {
+          "pcs": "trades any find for food.\nrecognized an object in your backpack.\nholds the rope when you climb down.",
+          "hate": "The scrapper who follows you to the best places.\nThe one who sells junk and calls it a relic.",
+          "protect": "The boy who fits where you can't.\nThe friend who keeps your finds without asking questions.",
+          "dreams": "To find out what that object you carry is for.\nTo build a collection that shows what the old world was like."
+        },
+        "battleRobot": {
+          "pcs": "has already calculated the odds of beating you.\nasked you to teach them to shoot.\nstayed by your side when the ammunition ran out.",
+          "hate": "The officer who treats soldiers like spare parts.\nThe enemy unit that copied your tactics.",
+          "protect": "A maintenance robot that is afraid of noise.\nThe last member of your old squad.",
+          "dreams": "To find out what you are for in times of peace.\nTo disobey a wrong order."
+        },
+        "cleaningRobot": {
+          "pcs": "knocks things over on purpose to talk to you.\nhides their own mess to spare you the work.\nknows which stain you never managed to remove.",
+          "hate": "The one who throws trash on the floor while looking at you.\nThe new robot that does your job in half the time.",
+          "protect": "A little critter that lives inside the wall.\nThe maintenance robot that shows you the shortcuts.",
+          "dreams": "To see everything clean at the same time, even if only for a minute.\nTo have a little corner of your own to mess up."
+        },
+        "companionRobot": {
+          "pcs": "pretends not to need company.\nmistakes your kindness for programming.\ntells you secrets, thinking you delete them later.",
+          "hate": "The client who talks about you as if you weren't there.\nThe one who turned something you confided into a joke.",
+          "protect": "A newly activated robot that doesn't understand feelings.\nThe old friend who forgets your name every day.",
+          "dreams": "To find out what you really like.\nTo have a friend who chose you."
+        },
+        "coordinationRobot": {
+          "pcs": "always asks for the reason behind the order.\ncarries out the plan better than you predicted.\nonce disobeyed you and saved the group.",
+          "hate": "The superior who changes the plan at the last minute.\nThe rival who is waiting for your next mistake.",
+          "protect": "The assistant who organizes everything and never gets praised.\nA unit you sent far away that came back different.",
+          "dreams": "To create a plan that works without you.\nTo see everyone working together by their own choice."
+        },
+        "industrialRobot": {
+          "pcs": "climbed on your shoulders to see farther.\nthinks strength is all you understand.\nworked a whole shift in your place.",
+          "hate": "The inspector who pretends not to see the accidents.\nThe one who shut down your workmate to save energy.",
+          "protect": "The small delivery robot that passes between your feet.\nThe worker who sings during the shift.",
+          "dreams": "To see up close something you helped to build.\nTo use your hands to make something delicate."
+        },
+        "protocolRobot": {
+          "pcs": "has never filled in a form correctly.\nuses the wrong word, and you always correct it.\nasked you to erase a record.",
+          "hate": "The diplomat who breaks promises politely.\nThe one who forged your signature.",
+          "protect": "The apprentice who still believes in all the rules.\nThe last unit that speaks a forgotten language.",
+          "dreams": "To negotiate a peace that lasts.\nTo say exactly what you think, without any formality."
+        },
+        "scrapRobot": {
+          "pcs": "lent you a tool and pretends to have forgotten.\nrecognized one of your parts.\ndefended you when others laughed at how you look.",
+          "hate": "The buyer who prices you by weight.\nThe one who promised to fix you and took your parts.",
+          "protect": "A robot even more patched up than you.\nThe junkyard owner who lets you sleep inside.",
+          "dreams": "To have a brand new part, straight from the factory, at least once.\nTo prove that what was thrown away still has value."
+        },
+        "securityRobot": {
+          "pcs": "once went in where they shouldn't, and you saw it.\nonly rests when you are on duty.\nknows your password.",
+          "hate": "The intruder who leaves notes for you.\nThe superior who tells you to ignore certain doors.",
+          "protect": "The night shift janitor, your only company.\nA petty offender who only stole to help others.",
+          "dreams": "To find out what is behind the door you guard.\nTo trust someone without having to check."
+        },
+        "investigator": {
+          "pcs": "lies badly, and you pretend to believe it.\nhas been on your list of suspects.\nkeeps a piece of evidence you would rather not see.",
+          "hate": "The criminal who walked free because of your mistake.\nThe partner who planted evidence.",
+          "protect": "The only witness who had the courage to speak.\nThe young journalist who asks too many questions.",
+          "dreams": "To find someone who disappeared a long time ago.\nTo find out who was behind it all."
+        },
+        "officer": {
+          "pcs": "has known you since before you had a rank.\nsalutes with irony.\ntook command when you fell.",
+          "hate": "The politician who decides battles without leaving the chair.\nThe officer who let you take the blame.",
+          "protect": "The veteran sergeant who once saved your career.\nThe messenger who is too young to be there.",
+          "dreams": "To end a conflict without firing a shot.\nTo deserve the medals you have already received."
+        },
+        "procurator": {
+          "pcs": "argues with you just for sport.\nknows about a case you lost on purpose.\nasks for your advice and does the opposite.",
+          "hate": "The lawyer who turns every trial into a show.\nThe one who bought your witness's silence.",
+          "protect": "The poor person you defended for free.\nThe young jurist who still believes in justice.",
+          "dreams": "To correct an unjust sentence.\nTo bring to trial someone everyone says is untouchable."
+        },
+        "scholar": {
+          "pcs": "falls asleep in the middle of your explanations.\nwas the first person to read your research.\nreturned a book of yours with pages missing.",
+          "hate": "The professor who laughed at your idea in front of the class.\nThe sponsor who wants to choose the results.",
+          "protect": "The old master who is losing his memory.\nThe assistant who silently corrects your mistakes.",
+          "dreams": "To make a discovery that helps ordinary people.\nTo find a book that everyone believes is lost."
+        },
+        "soldier": {
+          "pcs": "left a letter with you, in case they don't come back.\nsnores louder than the alarm.\nshared the last ration with you.",
+          "hate": "The recruiter who lied to you.\nThe comrade who ran away and came back as a hero.",
+          "protect": "The recruit who lied about their age to enlist.\nThe barracks cook who knows everyone's name.",
+          "dreams": "To come home and find everything in its place.\nTo make peace with someone who fought on the other side."
+        },
+        "technician": {
+          "pcs": "only calls you when it's already on fire.\nkeeps useless parts because you might need them.\npressed the button you told them not to press.",
+          "hate": "The director who cuts the maintenance budget.\nThe one who sabotaged a repair of yours.",
+          "protect": "The neighbor who pays for your repairs with food.\nThe apprentice who works in secret from their parents.",
+          "dreams": "To invent something that carries your name.\nTo go a whole day without anything breaking."
+        },
+        "pilot": {
+          "pcs": "grips the seat tightly when you fly.\nwon a bet against you in mid-flight.\nwants you to teach them to fly.",
+          "hate": "The commander who left a crew behind.\nThe pilot who cheated to beat your record.",
+          "protect": "The mechanic who talks to your ship.\nThe child who waves at every takeoff.",
+          "dreams": "To see the whole planet through the window.\nTo have a ship of your own and no destination set."
+        }
+      },
+      "Personality": "Optimistic for no reason\nDramatic in every situation\nFar too calm\nCompetitive with everything and everyone\nKind, but with no sense of personal space\nBossy with good intentions\nSuspicious of compliments\nForgetful and carefree\nGossipy and well informed\nSolemn as if at a ceremony\nImpatient with long answers\nShy, but brave at the right moment",
+      "Looks": {
+        "face": "messy hair\nshaved head\nthick eyebrows\ncrooked nose\neasy smile\nwatchful eyes",
+        "body": "long arms\nhunched back\nupright posture\nbig hands\nlight steps\nsturdy build",
+        "clothing": "overlong coat\nworn-out boots\ncolorful scarf\npatched vest\nfingerless gloves\nold raincoat",
+        "uniform": "collar always open\none size too big\ncoffee stain\nfrayed cuffs",
+        "color": "light blue\nsafety yellow\nmatte black\nevery part a different color",
+        "voice": "almost a whisper\nfar too cheerful\nhoarse and metallic\nwith pauses in the middle of the sentence",
+        "features": "a crooked antenna\nscratched-off serial number\none arm newer than the other\nrust marks"
+      }
+    }
+  }
+}

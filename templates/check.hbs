@@ -1,0 +1,48 @@
+<section class="mutant-chargen">
+  <p class="mutant-chargen-rule">{{localize "MUTANT_CHARGEN.Check.Hint"}}</p>
+  <p class="mutant-chargen-points-left{{#if complete}} done{{/if}}">{{summary}}</p>
+  <div class="mutant-chargen-examples">
+    <button type="button" class="mutant-chargen-button" data-action="again" style="{{@root.icons.rollAgain}}"><span class="mutant-chargen-icon"></span><span class="label">{{localize "MUTANT_CHARGEN.Check.Again"}}</span></button>
+    <button type="button" class="mutant-chargen-button" data-action="showAll" style="{{@root.icons.read}}"><span class="mutant-chargen-icon"></span><span class="label">{{#if all}}{{localize "MUTANT_CHARGEN.Check.OnlyMissing"}}{{else}}{{localize "MUTANT_CHARGEN.Check.ShowAll"}}{{/if}}</span></button>
+    {{#unless complete}}<button type="button" class="mutant-chargen-button" data-action="copy" style="{{@root.icons.copy}}"><span class="mutant-chargen-icon"></span><span class="label">{{localize "MUTANT_CHARGEN.Check.Copy"}}</span></button>{{/unless}}
+  </div>
+
+  {{#if generic}}
+    <div class="mutant-chargen-generic">
+      <p>{{localize "MUTANT_CHARGEN.Check.GenericHint"}}</p>
+      <button type="button" class="mutant-chargen-button" data-action="createGeneric" style="{{@root.icons.create}}"><span class="mutant-chargen-icon"></span><span class="label">{{localize "MUTANT_CHARGEN.Check.Create"}} ({{generic}})</span></button>
+    </div>
+  {{/if}}
+
+  {{#if canChoose}}<p class="mutant-chargen-rule">{{localize "MUTANT_CHARGEN.Check.ChooseHint"}}</p>{{/if}}
+
+  {{#each lines}}
+    <fieldset class="mutant-chargen-line">
+      <legend><span class="mutant-chargen-icon" style="{{icon}}"></span> {{label}} ({{found}} / {{total}})</legend>
+      {{#if inactive}}<p class="notification warning">{{localize "MUTANT_CHARGEN.Check.Inactive"}}</p>{{/if}}
+      {{#each groups}}
+        <h3 class="mutant-chargen-subtitle">{{label}}</h3>
+        <ul class="mutant-chargen-check">
+          {{#each rows}}
+            <li class="{{#if match}}found{{else}}lost{{/if}}" data-index="{{index}}">
+              <i class="fa-solid {{#if match}}fa-check{{else}}fa-xmark{{/if}}" aria-hidden="true"></i>
+              <strong>{{name}}</strong>
+              {{#if roles}}<span class="detail">{{roles}}</span>{{/if}}
+              {{#if match}}<button type="button" data-action="openItem" data-uuid="{{match.uuid}}">{{match.name}} <span class="detail">({{match.source}})</span></button>{{/if}}
+              {{#if canUndo}}<button type="button" data-action="undoItem"><i class="fa-solid fa-rotate-left"></i> {{localize "MUTANT_CHARGEN.Check.Undo"}}</button>{{/if}}
+              {{#if similar.length}}
+                <span class="detail">{{localize "MUTANT_CHARGEN.Check.Similar"}}:</span>
+                {{#each similar}}
+                  <span class="similar">
+                    <button type="button" data-action="openItem" data-uuid="{{uuid}}">{{name}} <span class="detail">({{type}}, {{source}})</span></button>
+                    {{#if canUse}}<button type="button" data-action="useItem" data-uuid="{{uuid}}"><i class="fa-solid fa-check"></i> {{localize "MUTANT_CHARGEN.Check.Use"}}</button>{{/if}}
+                  </span>
+                {{/each}}
+              {{/if}}
+            </li>
+          {{/each}}
+        </ul>
+      {{/each}}
+    </fieldset>
+  {{/each}}
+</section>

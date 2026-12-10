@@ -1,0 +1,1036 @@
+/* Mutant Character Generator */
+
+/* An opaque window: Foundry's own lets the scene show through, which makes texts hard to read */
+.application.mutant-character-generator-wizard {
+  --mutant-chargen-background: #1b1a1f;
+  --mutant-chargen-text: #e6e2d8;
+}
+
+.application.theme-light.mutant-character-generator-wizard,
+.theme-light .application.mutant-character-generator-wizard:not(.theme-dark) {
+  --mutant-chargen-background: #efebe1;
+  --mutant-chargen-text: #1f1c17;
+}
+
+.application.mutant-character-generator-wizard,
+.application.mutant-character-generator-wizard .window-content {
+  background: var(--mutant-chargen-background);
+  backdrop-filter: none;
+  color: var(--mutant-chargen-text);
+}
+
+.mutant-chargen {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.mutant-chargen h2 {
+  margin: 0;
+  border-bottom: none;
+}
+
+/* Role page: one block per game line */
+.mutant-chargen-line {
+  margin: 0;
+}
+
+/* A game line whose official module is not active */
+.mutant-chargen-line.unavailable .mutant-chargen-roles {
+  opacity: 0.4;
+}
+
+.mutant-chargen-roles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+  gap: 0.5rem;
+}
+
+/* Kind page */
+.mutant-chargen-kinds {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: 0.75rem;
+}
+
+/* A clickable card: picture (or icon) and name */
+.mutant-chargen-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  height: auto;
+  min-height: 6rem;
+  padding: 0.6rem 0.4rem;
+  line-height: 1.2;
+  white-space: normal;
+  text-align: center;
+}
+
+/* An icon from assets/icons: the white SVG is the mask, the color comes from CSS */
+.mutant-chargen-icon {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 1.2em;
+  height: 1.2em;
+  vertical-align: -0.2em;
+  background-color: var(--icon-color, currentColor);
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+.mutant-chargen-card .mutant-chargen-icon {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.mutant-chargen-kinds .mutant-chargen-card {
+  min-height: 8rem;
+  font-size: var(--font-size-16, 1rem);
+}
+
+.mutant-chargen-kinds .mutant-chargen-card .mutant-chargen-icon {
+  width: 4.5rem;
+  height: 4.5rem;
+}
+
+.mutant-chargen-progress {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.mutant-chargen-progress > span {
+  opacity: 0.8;
+}
+
+.mutant-chargen-progress > :first-child {
+  flex: 1;
+}
+
+.mutant-chargen-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+/* Button in the Actors directory footer */
+.mutant-character-generator-open {
+  width: 100%;
+  margin-top: 0.25rem;
+}
+
+/* Choice steps (House, animal type): cards with icon, name, detail and description */
+.mutant-chargen-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 0.5rem;
+}
+
+.mutant-chargen-option {
+  --option-color: var(--color-border-highlight, #ff6400);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.3rem;
+  height: auto;
+  padding: 0.75rem 0.5rem;
+  line-height: 1.25;
+  white-space: normal;
+  text-align: center;
+  border-top: 4px solid var(--option-color);
+}
+
+.mutant-chargen-option .mutant-chargen-icon {
+  width: 3.25rem;
+  height: 3.25rem;
+}
+
+/* Age cards: attribute and skill points */
+.mutant-chargen-option .points {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.mutant-chargen-option .points strong {
+  font-size: var(--font-size-16, 1rem);
+}
+
+.mutant-chargen-option .title {
+  font-weight: bold;
+  font-size: var(--font-size-16, 1rem);
+}
+
+.mutant-chargen-option .detail {
+  font-size: var(--font-size-12, 0.75rem);
+  opacity: 0.85;
+}
+
+.mutant-chargen-option .description {
+  font-size: var(--font-size-12, 0.75rem);
+  opacity: 0.75;
+}
+
+.mutant-chargen-option.selected {
+  outline: 2px solid var(--option-color);
+}
+
+/* Name step */
+.mutant-chargen-rule {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+  background: rgba(128, 128, 128, 0.14);
+}
+
+.mutant-chargen-name {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.mutant-chargen-name input {
+  flex: 1;
+}
+
+.mutant-chargen-name input.short {
+  flex: 0 0 3rem;
+  text-align: center;
+}
+
+.mutant-chargen-name input.serial {
+  flex: 0 0 6rem;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.mutant-chargen-name .fixed {
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+/* A row of small buttons (Item check) */
+.mutant-chargen-examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.mutant-chargen-examples button {
+  flex: 0 0 auto;
+  width: auto;
+  padding: 0 0.6rem;
+}
+
+.mutant-chargen-preview {
+  margin: 0;
+  font-size: var(--font-size-16, 1rem);
+}
+
+/* Appearance step */
+.mutant-chargen textarea[name="appearance"] {
+  width: 100%;
+  min-height: 6rem;
+  resize: vertical;
+}
+
+/* One column per category, all as wide as each other */
+.mutant-chargen-looks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.mutant-chargen-looks .column {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.mutant-chargen-looks .wide {
+  grid-column: 1 / -1;
+}
+
+/* Chassis step: one block per slot, parts as selectable cards, totals at the bottom */
+.mutant-chargen-chassis-slot {
+  margin: 0;
+}
+
+.mutant-chargen-parts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+  gap: 0.4rem;
+}
+
+.mutant-chargen-part {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.25rem;
+  height: auto;
+  padding: 0.5rem;
+  line-height: 1.2;
+  white-space: normal;
+  text-align: left;
+}
+
+.mutant-chargen-part .title {
+  font-weight: bold;
+}
+
+.mutant-chargen-part .description {
+  font-size: var(--font-size-12, 0.75rem);
+  opacity: 0.8;
+}
+
+.mutant-chargen-part .stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.35rem;
+  font-size: var(--font-size-11, 0.7rem);
+  font-weight: bold;
+}
+
+.mutant-chargen-part.selected {
+  outline: 2px solid var(--color-border-highlight, #ff6400);
+  background: rgba(255, 100, 0, 0.12);
+}
+
+.mutant-chargen-totals {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.4rem;
+}
+
+.mutant-chargen-totals .total {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.3rem;
+  border: 1px solid var(--color-border, #999);
+  border-radius: 4px;
+}
+
+.mutant-chargen-totals .mutant-chargen-icon {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.mutant-chargen-totals .label {
+  font-size: var(--font-size-11, 0.7rem);
+  text-transform: uppercase;
+}
+
+.mutant-chargen-totals .value {
+  font-size: var(--font-size-20, 1.25rem);
+  font-weight: bold;
+}
+
+/* Points steps (attributes, skills): one row per score, with a dot per point */
+.mutant-chargen-points-left {
+  margin: 0;
+  text-align: center;
+  font-size: var(--font-size-16, 1rem);
+}
+
+.mutant-chargen-points-left strong {
+  font-size: var(--font-size-24, 1.5rem);
+}
+
+.mutant-chargen-points-left.done {
+  color: var(--color-level-success, #5f9e45);
+}
+
+.mutant-chargen-points-left.over {
+  color: var(--color-level-error, #c8553d);
+}
+
+.mutant-chargen-points {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.mutant-chargen-point-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-border, #999);
+  border-radius: 4px;
+}
+
+.mutant-chargen-point-row > .mutant-chargen-icon {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.mutant-chargen-point-row .name {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.4rem;
+}
+
+.mutant-chargen-point-row .title {
+  flex-basis: 100%;
+  font-weight: bold;
+  font-size: var(--font-size-16, 1rem);
+}
+
+.mutant-chargen-point-row .tag {
+  padding: 0.05rem 0.4rem;
+  border: 1px solid var(--icon-color, currentColor);
+  border-radius: 3px;
+  font-size: var(--font-size-11, 0.7rem);
+}
+
+.mutant-chargen-point-row .tag.minor {
+  border-style: dashed;
+  opacity: 0.8;
+}
+
+.mutant-chargen-point-row .pips {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.mutant-chargen-point-row .pip {
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 2px solid var(--icon-color, currentColor);
+  border-radius: 50%;
+}
+
+.mutant-chargen-point-row .pip.filled {
+  background: var(--icon-color, currentColor);
+}
+
+/* A point this attribute can't have */
+.mutant-chargen-point-row .pip.locked {
+  opacity: 0.2;
+}
+
+.mutant-chargen-point-row .step {
+  flex: 0 0 2rem;
+  width: 2rem;
+  height: 2rem;
+  min-height: 0;
+  padding: 0;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.mutant-chargen-point-row .step:disabled {
+  opacity: 0.3;
+}
+
+.mutant-chargen-point-row .value {
+  flex: 0 0 1.5rem;
+  text-align: center;
+  font-size: var(--font-size-24, 1.5rem);
+  font-weight: bold;
+}
+
+/* Skills: thirteen rows, so a denser list */
+.mutant-chargen-points.compact {
+  gap: 0.2rem;
+}
+
+.mutant-chargen-points.compact .mutant-chargen-point-row {
+  padding: 0.15rem 0.6rem;
+}
+
+.mutant-chargen-points.compact .mutant-chargen-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.mutant-chargen-points.compact .title {
+  flex-basis: auto;
+}
+
+.mutant-chargen-points.compact .step {
+  flex-basis: 1.6rem;
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.mutant-chargen-points.compact .value {
+  font-size: var(--font-size-18, 1.15rem);
+}
+
+.mutant-chargen-point-row .same {
+  font-weight: normal;
+  opacity: 0.75;
+}
+
+.mutant-chargen-point-row .detail {
+  font-size: var(--font-size-12, 0.75rem);
+  opacity: 0.75;
+}
+
+/* The specialist skill of the role */
+.mutant-chargen-point-row.specialist {
+  margin-bottom: 0.3rem;
+  border-color: var(--icon-color, currentColor);
+  border-width: 2px;
+}
+
+/* Lists of Items (talents, mutations, modules, gear...), each with the picture and the text of the player's own Item */
+.mutant-chargen-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.mutant-chargen-item {
+  padding: 0.5rem;
+  border: 1px solid var(--color-border, #999);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.mutant-chargen-item:hover {
+  border-color: var(--color-border-highlight, #ff6400);
+}
+
+.mutant-chargen-item.selected {
+  outline: 2px solid var(--color-border-highlight, #ff6400);
+  background: rgba(255, 100, 0, 0.12);
+}
+
+.mutant-chargen-item header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.mutant-chargen-item .pick {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.6rem;
+  height: auto;
+  padding: 0;
+  border: none;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  text-align: left;
+}
+
+.mutant-chargen-item .pick img,
+.mutant-chargen-item .pick .mutant-chargen-icon {
+  flex: 0 0 2.5rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: none;
+  object-fit: contain;
+}
+
+.mutant-chargen-item .title {
+  font-weight: bold;
+  font-size: var(--font-size-16, 1rem);
+}
+
+.mutant-chargen-item .description {
+  margin-top: 0.4rem;
+}
+
+/* The official modules style their texts for a light page: keep them readable here, without their margins */
+.mutant-chargen-item .description * {
+  color: inherit !important;
+  background: none !important;
+}
+
+.mutant-chargen-item .description a {
+  text-decoration: underline;
+}
+
+.mutant-chargen-item .description :is(div, section, article) {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.mutant-chargen-item .description p {
+  margin: 0 0 0.4rem;
+  padding: 0;
+}
+
+.mutant-chargen-item .description :last-child {
+  margin-bottom: 0;
+}
+
+/* Nothing to choose: the character has it */
+.mutant-chargen-item.fixed {
+  cursor: default;
+}
+
+.mutant-chargen-item.fixed:hover {
+  border-color: var(--color-border, #999);
+}
+
+/* The list is complete: the others can't be picked until one is dropped */
+.mutant-chargen-item.full {
+  opacity: 0.55;
+}
+
+.mutant-chargen-item .detail,
+.mutant-chargen-roll .detail,
+.mutant-chargen-check .detail {
+  font-size: var(--font-size-12, 0.75rem);
+  opacity: 0.75;
+}
+
+.mutant-chargen-item .tag {
+  padding: 0 0.4rem;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  font-size: var(--font-size-11, 0.7rem);
+}
+
+.mutant-chargen-subtitle {
+  margin: 0.25rem 0 0;
+  border: none;
+  font-size: var(--font-size-16, 1rem);
+}
+
+/* A question with its options: in a line (yes or no), in equal columns, or one per line */
+.mutant-chargen-toggle {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.mutant-chargen-toggle .question {
+  font-weight: bold;
+  font-size: var(--font-size-16, 1rem);
+}
+
+.mutant-chargen-toggle .choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));
+  gap: 0.35rem;
+}
+
+.mutant-chargen-toggle.line .choices {
+  grid-template-columns: repeat(2, minmax(6rem, 10rem));
+}
+
+.mutant-chargen-toggle.list .choices {
+  grid-template-columns: 1fr;
+}
+
+.mutant-chargen-toggle .choices button {
+  justify-content: flex-start;
+  gap: 0.6rem;
+  width: 100%;
+  height: auto;
+  min-height: 2.25rem;
+  padding: 0.3rem 0.75rem;
+  line-height: 1.2;
+  white-space: normal;
+  text-align: left;
+}
+
+/* The round mark of "pick one", on options and on Items */
+.mutant-chargen-toggle .choices button::before,
+.mutant-chargen-item button.pick::before {
+  content: "";
+  flex: 0 0 1rem;
+  box-sizing: border-box;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.6;
+}
+
+.mutant-chargen-toggle .choices button.selected::before,
+.mutant-chargen-item.selected button.pick::before {
+  border: 0.3rem solid var(--color-border-highlight, #ff6400);
+  opacity: 1;
+}
+
+.mutant-chargen-toggle button.selected {
+  outline: 2px solid var(--color-border-highlight, #ff6400);
+  background: rgba(255, 100, 0, 0.2);
+}
+
+/* Dice: one row per roll */
+.mutant-chargen-rolls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.mutant-chargen-roll {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.6rem;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--color-border, #999);
+  border-radius: 4px;
+}
+
+.mutant-chargen-roll > .mutant-chargen-icon {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.mutant-chargen-roll .title {
+  flex: 1;
+  font-weight: bold;
+}
+
+.mutant-chargen-roll .same {
+  font-weight: normal;
+  opacity: 0.75;
+}
+
+.mutant-chargen-roll .value {
+  font-size: var(--font-size-20, 1.25rem);
+  font-weight: bold;
+}
+
+/* Rolls in the chat: the system's own card, with the total and the entry of the table */
+.mutant-chargen-roll-card hr {
+  margin: 0.4em;
+}
+
+.mutant-chargen-roll-card .total strong {
+  font-size: 1.6em;
+}
+
+.mutant-chargen-roll-card .result {
+  margin: 0.3em 0 0;
+}
+
+/* Free text */
+.mutant-chargen-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+/* Relationships: one row per player character */
+.mutant-chargen-party {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.mutant-chargen-party .row {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.mutant-chargen-party input {
+  flex: 1;
+}
+
+.mutant-chargen-party input.pc {
+  flex: 0 0 9rem;
+}
+
+/* Rank, Reputation and Hierarchy */
+.mutant-chargen-sum {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.mutant-chargen-sum .part {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.5rem;
+  border: 1px solid var(--color-border, #999);
+  border-radius: 4px;
+}
+
+.mutant-chargen-sum .value {
+  font-size: 1.75rem;
+  font-weight: bold;
+}
+
+.mutant-chargen-sum .total {
+  border: 2px solid var(--color-border-highlight, #ff6400);
+}
+
+/* Role page: the title, and the GM's button to check the Items */
+.mutant-chargen-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.mutant-chargen-heading button {
+  flex: 0 0 auto;
+  width: auto;
+}
+
+/* The offer to create the missing Items, on the role page and in the Item check */
+.mutant-chargen-generic {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-border-highlight, #ff6400);
+  border-radius: 4px;
+}
+
+.mutant-chargen-generic p {
+  flex: 1;
+  margin: 0;
+}
+
+.mutant-chargen-generic button {
+  flex: 0 0 auto;
+  width: auto;
+}
+
+/* Item check: what the wizard found and what it didn't */
+.mutant-chargen-check {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mutant-chargen-check li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0.2rem 0;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.3);
+}
+
+.mutant-chargen-check button {
+  gap: 0.35rem;
+  width: auto;
+  height: auto;
+  min-height: 1.5rem;
+  padding: 0 0.4rem;
+}
+
+.mutant-chargen-check .found > i {
+  color: #5f9e45;
+}
+
+.mutant-chargen-check .lost > i {
+  color: #c8553d;
+}
+
+/* Long pages (roles, chassis) scroll inside the window */
+.mutant-character-generator-wizard .window-content {
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+/* Item check: choosing an Item for a missing name */
+.mutant-chargen-check .similar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.mutant-chargen-check .dropping {
+  outline: 2px dashed currentColor;
+  outline-offset: -2px;
+}
+
+/* A button of the wizard: a big icon in the color of what it does, with its name below */
+.mutant-chargen .mutant-chargen-button {
+  display: inline-flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  width: auto;
+  min-width: 4rem;
+  height: auto;
+  min-height: 0;
+  padding: 0.3rem 0.5rem;
+  border: 2px solid var(--icon-color, currentColor);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--icon-color, #888) 14%, transparent);
+  color: inherit;
+  line-height: 1.1;
+}
+
+.mutant-chargen .mutant-chargen-button:hover,
+.mutant-chargen .mutant-chargen-button:focus-visible,
+.mutant-chargen .mutant-chargen-button.selected {
+  background: color-mix(in srgb, var(--icon-color, #888) 38%, transparent);
+  box-shadow: 0 0 6px var(--icon-color, currentColor);
+}
+
+.mutant-chargen-button .mutant-chargen-icon {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.mutant-chargen-button .label {
+  font-size: var(--font-size-11, 0.7rem);
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.mutant-chargen .mutant-chargen-button.large {
+  min-width: 7rem;
+  padding: 0.4rem 1rem;
+}
+
+.mutant-chargen-button.large .mutant-chargen-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.mutant-chargen-button.large .label {
+  font-size: var(--font-size-14, 0.875rem);
+}
+
+/* The arrow is drawn pointing down */
+.mutant-chargen-icon.left {
+  transform: rotate(90deg);
+}
+
+.mutant-chargen-icon.right {
+  transform: rotate(-90deg);
+}
+
+/* The closest character: gray until chosen */
+.mutant-chargen .mutant-chargen-button.buddy:not(.selected):not(:hover) {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+
+/* Suggestions to click: equal columns, whatever the length of each text */
+.mutant-chargen-ideas-title {
+  margin: 0;
+  border: none;
+  font-size: var(--font-size-14, 0.875rem);
+  opacity: 0.85;
+}
+
+.mutant-chargen-ideas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0.35rem;
+}
+
+.mutant-chargen-ideas.short {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.mutant-chargen-ideas button,
+.mutant-chargen-looks button {
+  justify-content: flex-start;
+  gap: 0.5rem;
+  width: 100%;
+  height: auto;
+  min-height: 2rem;
+  padding: 0.35rem 0.6rem;
+  line-height: 1.25;
+  white-space: normal;
+  text-align: left;
+}
+
+.mutant-chargen-ideas button[hidden] {
+  display: none;
+}
+
+.mutant-chargen-ideas .detail {
+  font-size: var(--font-size-12, 0.75rem);
+  opacity: 0.7;
+}
+
+/* Adding a player character: a new one, or one from the list */
+.mutant-chargen-party-add {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.mutant-chargen .mutant-chargen-party-add .mutant-chargen-button {
+  flex: 1;
+}
+
+.mutant-chargen-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.6rem;
+  border: 2px solid #5b9bd5;
+  border-radius: 6px;
+}
+
+.mutant-chargen-picker .mutant-chargen-ideas {
+  max-height: 14rem;
+  overflow-y: auto;
+}
+
+/* A part of the page with something to do: orange until it's done, then green */
+.mutant-chargen-task {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.mutant-chargen-task.todo,
+.mutant-chargen-task.done {
+  --task-color: #f0882a;
+  padding: 0 0.6rem 0.6rem;
+  border: 1px solid color-mix(in srgb, var(--task-color) 45%, transparent);
+  border-left: 5px solid var(--task-color);
+  border-radius: 6px;
+}
+
+.mutant-chargen-task.done {
+  --task-color: #6cb648;
+}
+
+.mutant-chargen-task-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.mutant-chargen-task.todo > .mutant-chargen-task-title,
+.mutant-chargen-task.done > .mutant-chargen-task-title {
+  margin: 0 -0.6rem;
+  padding: 0.4rem 0.6rem;
+  background: color-mix(in srgb, var(--task-color) 22%, transparent);
+}
+
+.mutant-chargen-task-title h3 {
+  flex: 1;
+  margin: 0;
+  border: none;
+  font-size: var(--font-size-20, 1.25rem);
+  font-weight: bold;
+}
+
+.mutant-chargen-task-title .mutant-chargen-icon {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.mutant-chargen-task-title .counter {
+  font-size: var(--font-size-16, 1rem);
+  font-weight: bold;
+}
