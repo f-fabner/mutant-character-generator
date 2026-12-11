@@ -104,7 +104,9 @@ Also check out another module I made, **[Mutant Dices](https://github.com/f-fabn
 
 ## Installation
 
-In Foundry, go to **Add-on Modules → Install Module** and paste this manifest URL:
+In Foundry, go to **Add-on Modules → Install Module**, search for **Mutant Character Generator** and click **Install**. The module is also on the [Foundry website](https://foundryvtt.com/packages/mutant-character-generator).
+
+If you prefer, paste this manifest URL instead:
 
 ```
 https://github.com/f-fabner/mutant-character-generator/releases/latest/download/module.json
